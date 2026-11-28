@@ -39,6 +39,26 @@ function deterministicShuffle<T extends { id: string }>(items: T[], seed: string
     .map((x) => x.item);
 }
 
+function pickDiverse(pool: Mission[], count: number, usedCategories: Set<string>): Mission[] {
+  if (count <= 0 || pool.length === 0) return [];
+  const chosen: Mission[] = [];
+  const remaining: Mission[] = [];
+  for (const m of pool) {
+    if (chosen.length >= count) break;
+    if (!usedCategories.has(m.category)) {
+      usedCategories.add(m.category);
+      chosen.push(m);
+    } else {
+      remaining.push(m);
+    }
+  }
+  for (const m of remaining) {
+    if (chosen.length >= count) break;
+    chosen.push(m);
+  }
+  return chosen;
+}
+
 function shuffle<T>(items: T[]): T[] {
   const arr = [...items];
   for (let i = arr.length - 1; i > 0; i--) {
@@ -172,34 +192,31 @@ export async function issueMissionSet(
     const challenge = challengeId ? regular.find((m) => m.id === challengeId) : undefined;
     if (challenge) picked.push(challenge);
 
-    // 1단계: 아직 안 푼 문항만 우선 선발 (의뢰자 최대 2 -> 이미지 최대 2 -> 일반 시드)
+    // 1단계: 아직 안 푼 문항만 우선 선발 (의뢰자 최대 2 -> 다양한 카테고리 이미지 2 -> 다양한 카테고리 일반 시드)
+    const usedCategories = new Set<string>(picked.map((m) => m.category));
     const freshRequester = shuffle(
       regular.filter((m) => m.origin === 'requester' && langEligible(m) && !recentSet.has(m.id) && !picked.includes(m)),
     );
-    picked.push(...freshRequester.slice(0, 2));
+    const reqPicked = freshRequester.slice(0, 2);
+    reqPicked.forEach((m) => usedCategories.add(m.category));
+    picked.push(...reqPicked);
 
     const freshImages = shuffle(
       regular.filter((m) => m.kind === 'image' && langEligible(m) && !recentSet.has(m.id) && !picked.includes(m)),
     );
-    picked.push(...freshImages.slice(0, Math.max(0, Math.min(2, need - picked.length))));
+    picked.push(...pickDiverse(freshImages, Math.max(0, Math.min(2, need - picked.length)), usedCategories));
 
     const freshRegular = shuffle(
       regular.filter((m) => langEligible(m) && !recentSet.has(m.id) && !picked.includes(m)),
     );
-    for (const m of freshRegular) {
-      if (picked.length >= need) break;
-      picked.push(m);
-    }
+    picked.push(...pickDiverse(freshRegular, Math.max(0, need - picked.length), usedCategories));
 
     // 2단계: 안 푼 문항을 모두 소진해 자리가 남을 때만 기존 풀에서 보충
     if (picked.length < need) {
       const fallbackPool = shuffle(
         regular.filter((m) => langEligible(m) && !picked.includes(m)),
       );
-      for (const m of fallbackPool) {
-        if (picked.length >= need) break;
-        picked.push(m);
-      }
+      picked.push(...pickDiverse(fallbackPool, need - picked.length, usedCategories));
     }
 
     // 난이도 곡선: 워밍업(1) → 실전 함정(2) → 고난도(3) 순 배치 (Gold는 무작위 위치 삽입)

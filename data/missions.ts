@@ -184,112 +184,8 @@ export const SEED_MISSIONS_BASE: Mission[] = [
   },
 
   /* ------------------------------------------------------------------
-   * ② 시각 패턴 비교 (4문항, 로컬 SVG)
+   * ② 실사 비교 문항 (SVG 프로토타입 제외, 100% 실사 JPG만 유지)
    * ------------------------------------------------------------------ */
-  {
-    id: 'seed-v01', // Gold Standard
-    kind: 'image',
-    category: 'anatomy',
-    prompt: IMAGE_PROMPT,
-    a: {
-      type: 'image',
-      src: '/missions/v01-a.svg',
-      alt: '손바닥을 편 손 이미지 A',
-      placeholderLabel: '손 이미지 A',
-    },
-    b: {
-      type: 'image',
-      src: '/missions/v01-b.svg',
-      alt: '손바닥을 편 손 이미지 B',
-      placeholderLabel: '손 이미지 B',
-    },
-    humanSide: 'B',
-    isGold: true,
-    priorVotes: ['B', 'B', 'B', 'B'],
-    aiTell: 'A의 손은 엄지를 빼고도 손가락이 5개이며 두 손가락이 끝에서 붙어 있습니다. 손가락 개수·관절 이상은 AI 이미지의 대표적 흔적입니다.',
-    difficulty: 1,
-    origin: 'seed',
-    status: 'active',
-    createdAt: SEED_CREATED_AT,
-  },
-  {
-    id: 'seed-v02',
-    kind: 'image',
-    category: 'typography',
-    prompt: IMAGE_PROMPT,
-    a: {
-      type: 'image',
-      src: '/missions/v02-a.svg',
-      alt: '빵집 외관 이미지 A',
-      placeholderLabel: '빵집 간판 A',
-    },
-    b: {
-      type: 'image',
-      src: '/missions/v02-b.svg',
-      alt: '빵집 외관 이미지 B',
-      placeholderLabel: '빵집 간판 B',
-    },
-    humanSide: 'A',
-    isGold: false,
-    priorVotes: ['A', 'A', 'A', 'B'],
-    aiTell: 'B의 간판 글자는 "BAKERY"처럼 보이지만 비슷한 모양의 엉뚱한 문자가 섞여 있고, 한글·영업시간도 깨져 있습니다. 이미지 속 글자 왜곡은 AI의 흔한 실수입니다.',
-    difficulty: 2,
-    origin: 'seed',
-    status: 'active',
-    createdAt: SEED_CREATED_AT,
-  },
-  {
-    id: 'seed-v03',
-    kind: 'image',
-    category: 'lighting',
-    prompt: IMAGE_PROMPT,
-    a: {
-      type: 'image',
-      src: '/missions/v03-a.svg',
-      alt: '나무와 전봇대, 집이 있는 야외 풍경 A',
-      placeholderLabel: '야외 풍경 A',
-    },
-    b: {
-      type: 'image',
-      src: '/missions/v03-b.svg',
-      alt: '나무와 전봇대, 집이 있는 야외 풍경 B',
-      placeholderLabel: '야외 풍경 B',
-    },
-    humanSide: 'B',
-    isGold: false,
-    priorVotes: ['B', 'A', 'B', 'B'],
-    aiTell: 'A는 해가 하나인데 나무·전봇대·집의 그림자 방향이 제각각입니다. 광원과 그림자 방향 불일치는 AI 합성 이미지를 가려내는 핵심 단서입니다.',
-    difficulty: 3,
-    origin: 'seed',
-    status: 'active',
-    createdAt: SEED_CREATED_AT,
-  },
-  {
-    id: 'seed-v04',
-    kind: 'image',
-    category: 'object',
-    prompt: IMAGE_PROMPT,
-    a: {
-      type: 'image',
-      src: '/missions/v04-a.svg',
-      alt: '벽시계 이미지 A',
-      placeholderLabel: '벽시계 A',
-    },
-    b: {
-      type: 'image',
-      src: '/missions/v04-b.svg',
-      alt: '벽시계 이미지 B',
-      placeholderLabel: '벽시계 B',
-    },
-    humanSide: 'A',
-    isGold: false,
-    priorVotes: ['A', 'B', 'A', 'A'],
-    aiTell: 'B의 시계는 숫자 8이 두 번 나오고 12 자리에 13이 있으며, 바늘이 3개인데 초침이 아닌 같은 굵기입니다. AI는 숫자 배열 같은 규칙적 구조를 자주 틀립니다.',
-    difficulty: 2,
-    origin: 'seed',
-    status: 'active',
-    createdAt: SEED_CREATED_AT,
-  },
 
   /* ------------------------------------------------------------------
    * ③ 확장 텍스트 문항 (14문항) — t09 는 Gold Standard
@@ -380,26 +276,10 @@ export const SEED_MISSIONS_BASE: Mission[] = [
   }),
 
   /* ------------------------------------------------------------------
-   * ④ 확장 시각 문항 (4문항, 로컬 SVG) — v06 은 Gold Standard
+   * ④ 실사 시각 문항 (로컬 실사 JPG) — v09 는 Gold Standard
    * ------------------------------------------------------------------ */
-  imageMission('seed-v05', 'object', '체스판', {
-    human: 'B', votes: ['B', 'B', 'A', 'B'], difficulty: 2,
-    tell: 'A의 체스판은 한 줄에 칸이 9개이고, 위쪽 줄에는 같은 색 칸이 연달아 붙어 있습니다. 반복 패턴의 규칙이 깨지는 것은 AI 이미지의 흔한 흔적입니다.',
-  }),
-  imageMission('seed-v06', 'typography', '키보드', {
-    human: 'A', votes: ['A', 'A', 'A', 'A'], difficulty: 1, gold: true,
-    tell: 'B의 키보드는 E가 뒤집혀 있고 I·K가 두 번 나오며 Ł·И 같은 엉뚱한 키가 섞여 있습니다. 둘째 줄 키는 판 밖으로 삐져나와 있습니다.',
-  }),
-  imageMission('seed-v07', 'lighting', '호수 풍경', {
-    human: 'B', votes: ['B', 'A', 'B', 'B'], difficulty: 3,
-    tell: 'A의 호수에는 나무 반영이 없고, 산의 반영은 모양이 다르며, 해의 반영은 반대편에 있습니다. 물에 비친 모습이 실제 사물과 대칭이 아니면 합성을 의심하세요.',
-  }),
-  imageMission('seed-v08', 'typography', '달력', {
-    human: 'A', votes: ['A', 'A', 'B', 'A'], difficulty: 2,
-    tell: 'B의 달력은 철자가 NOVEMEBR로 틀렸고, 토요일 자리에 F가 있으며 17일이 두 번 나오고 18일이 빠졌고 31·32일까지 있습니다.',
-  }),
   imageMission('seed-v09', 'typography', '카페 테이블', {
-    human: 'B', votes: ['B', 'B', 'A', 'B'], difficulty: 2, ext: 'jpg',
+    human: 'B', votes: ['B', 'B', 'B', 'B'], difficulty: 1, gold: true, ext: 'jpg',
     tell: 'A의 메뉴판에는 "CΦFFΞE", "LATTƎ", "Psəstry"처럼 깨진 문자가 있고, 스푼 손잡이 끝이 나무 결 속으로 휘어지며 녹아 있습니다.',
   }),
   imageMission('seed-v10', 'object', '과일 노점', {

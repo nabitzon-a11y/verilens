@@ -295,54 +295,6 @@ export const SEED_EN: Record<string, SeedEnTranslation> = {
     aiTell:
       'The AI review mechanically balances "While... nevertheless..." without mentioning any specific chapter or reading context.',
   },
-  'seed-v01': {
-    prompt: EN_IMAGE_PROMPT,
-    aPlaceholder: 'Hand A',
-    bPlaceholder: 'Hand B',
-    aiTell: 'Hand A has 5 fingers besides the thumb and two fingertips are fused together—classic AI anatomy error.',
-  },
-  'seed-v02': {
-    prompt: EN_IMAGE_PROMPT,
-    aPlaceholder: 'Bakery Sign A',
-    bPlaceholder: 'Bakery Sign B',
-    aiTell: 'Sign B has garbled glyphs ("BΛKΞЯY", "OPEИ") and broken hours—AI frequently mangles embedded text.',
-  },
-  'seed-v03': {
-    prompt: EN_IMAGE_PROMPT,
-    aPlaceholder: 'Outdoor Scene A',
-    bPlaceholder: 'Outdoor Scene B',
-    aiTell: 'Scene A has one sun, yet the tree, pole, and house cast shadows in conflicting directions.',
-  },
-  'seed-v04': {
-    prompt: EN_IMAGE_PROMPT,
-    aPlaceholder: 'Wall Clock A',
-    bPlaceholder: 'Wall Clock B',
-    aiTell: 'Clock B repeats 8 twice, puts 13 at the top, and has three equal-weight hands with a bent minute hand.',
-  },
-  'seed-v05': {
-    prompt: EN_IMAGE_PROMPT,
-    aPlaceholder: 'Chessboard A',
-    bPlaceholder: 'Chessboard B',
-    aiTell: 'Board A has 9 squares in one row and adjacent same-color tiles—AI often breaks repeating grid patterns.',
-  },
-  'seed-v06': {
-    prompt: EN_IMAGE_PROMPT,
-    aPlaceholder: 'Keyboard A',
-    bPlaceholder: 'Keyboard B',
-    aiTell: 'Keyboard B has a flipped E, duplicate I/K keys, bogus letters (Ł, И), and keys sticking out past the frame.',
-  },
-  'seed-v07': {
-    prompt: EN_IMAGE_PROMPT,
-    aPlaceholder: 'Lake Scene A',
-    bPlaceholder: 'Lake Scene B',
-    aiTell: 'Lake A has no tree reflection, a mismatched mountain reflection, and the sun reflected on the wrong side.',
-  },
-  'seed-v08': {
-    prompt: EN_IMAGE_PROMPT,
-    aPlaceholder: 'Calendar A',
-    bPlaceholder: 'Calendar B',
-    aiTell: 'Calendar B misspells NOVEMEBR, puts F for Saturday, repeats 17, skips 18, and goes up to 32.',
-  },
   'seed-v09': {
     prompt: EN_IMAGE_PROMPT,
     aPlaceholder: 'Cafe Table A',
