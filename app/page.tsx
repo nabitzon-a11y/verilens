@@ -15,6 +15,8 @@ import {
   Sparkles,
   UserCircle2,
   Wallet,
+  X,
+  ZoomIn,
 } from 'lucide-react';
 import clsx from 'clsx';
 import type { HomeOverviewResponse, VerifySession } from '@/types';
@@ -477,6 +479,7 @@ function TeaserQuizCard({
   const en = lang === 'en';
   const [idx, setIdx] = useState(0);
   const [picked, setPicked] = useState<'A' | 'B' | null>(null);
+  const [zoomImg, setZoomImg] = useState<{ src: string; side: 'A' | 'B' } | null>(null);
 
   useEffect(() => {
     try {
@@ -565,6 +568,25 @@ function TeaserQuizCard({
               >
                 {side}
               </span>
+              <span
+                role="button"
+                tabIndex={0}
+                aria-label={en ? `Zoom ${side}` : `${side} 확대 보기`}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setZoomImg({ src, side });
+                }}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    setZoomImg({ src, side });
+                  }
+                }}
+                className="absolute right-2 top-2 z-10 flex h-7 w-7 items-center justify-center rounded-full bg-slate-900/70 text-white shadow backdrop-blur-sm transition hover:bg-slate-900"
+              >
+                <ZoomIn className="h-3.5 w-3.5" />
+              </span>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={src} alt={`Sample ${side}`} draggable={false} className="aspect-[4/3] w-full select-none object-cover" />
             </button>
@@ -575,6 +597,34 @@ function TeaserQuizCard({
           VS
         </span>
       </div>
+
+      {zoomImg && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          onClick={() => setZoomImg(null)}
+          className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-slate-950/90 p-4 backdrop-blur-sm"
+        >
+          <button
+            type="button"
+            onClick={() => setZoomImg(null)}
+            aria-label={en ? 'Close zoom' : '확대 닫기'}
+            className="mb-3 self-end rounded-full bg-white/15 p-2 text-white hover:bg-white/25"
+          >
+            <X className="h-5 w-5" />
+          </button>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={zoomImg.src}
+            alt={`Zoomed ${zoomImg.side}`}
+            onClick={(e) => e.stopPropagation()}
+            className="max-h-[78vh] w-full max-w-md rounded-2xl object-contain shadow-2xl"
+          />
+          <p className="mt-3 text-xs font-medium text-slate-300">
+            {en ? `Photo ${zoomImg.side} · Tap outside to close` : `사진 ${zoomImg.side} · 바깥 영역을 누르면 닫힙니다`}
+          </p>
+        </div>
+      )}
 
       {picked !== null && (
         <div className="space-y-2.5 rounded-2xl border border-slate-200 bg-slate-50 p-3.5">

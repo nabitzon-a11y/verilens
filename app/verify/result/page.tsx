@@ -6,6 +6,7 @@ import {
   AlertOctagon,
   AlertTriangle,
   CheckCircle2,
+  ChevronDown,
   ChevronRight,
   Download,
   FilePlus2,
@@ -42,11 +43,31 @@ export default function ResultPage() {
   const { lang, profile } = useApp();
   const t = RESULT_TEXT[lang];
   const [result, setResult] = useState<SetResult | null | undefined>(undefined);
+  const [displayReward, setDisplayReward] = useState(0);
   const [toast, setToast] = useState<string | null>(null);
 
   useEffect(() => {
     setResult(loadLastResult());
   }, []);
+
+  useEffect(() => {
+    if (!result || result.reward <= 0) {
+      setDisplayReward(0);
+      return;
+    }
+    const target = result.reward;
+    const start = performance.now();
+    const duration = 420;
+    let raf = 0;
+    const tick = (now: number) => {
+      const p = Math.min(1, (now - start) / duration);
+      setDisplayReward(Number((target * p).toFixed(4)));
+      if (p < 1) raf = requestAnimationFrame(tick);
+      else setDisplayReward(target);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [result]);
 
   useEffect(() => {
     if (!toast) return;
@@ -101,11 +122,11 @@ export default function ResultPage() {
         : 'VeriLens 도전장';
     const text = result.isDaily
       ? lang === 'en'
-        ? `VeriLens Daily ${result.matchedCount}/${result.total} · Top ${result.topPercent}%\n${grid}\nCan you beat today's 5 AI traps?`
-        : `VeriLens 오늘의 데일리 ${result.matchedCount}/${result.total} · 상위 ${result.topPercent}%\n${grid}\n오늘 5문제 같이 도전해 보세요!`
+        ? `VeriLens Daily ${result.matchedCount}/${result.total} · ${personaTitle} (${intuitionGrade})\n${grid}\nCan you beat today's 5 AI traps?`
+        : `VeriLens 데일리 ${result.matchedCount}/${result.total} · ${personaTitle} (${intuitionGrade}급)\n${grid}\n오늘 5문제 같이 도전해 보세요!`
       : lang === 'en'
-        ? `Human or AI? I scored ${result.matchedCount}/${result.total}. Can you beat my intuition?`
-        : `AI 가짜일까, 진짜 사람일까? 나는 ${result.matchedCount}/${result.total} 맞혔어. 너의 인간 직관을 증명해 봐!`;
+        ? `Human or AI? I scored ${result.matchedCount}/${result.total} as ${personaTitle} (${intuitionGrade}). Can you beat my eye?`
+        : `AI 가짜일까, 진짜일까? 내 직관은 ${personaTitle} (${intuitionGrade}급 · ${result.matchedCount}/${result.total})! 너도 도전해 봐!`;
     const outcome = await shareLink(title, text, url);
     setToast(
       outcome === 'clipboard'
@@ -148,8 +169,8 @@ export default function ResultPage() {
                 ? 'AI Defense Contribution Reward'
                 : '가짜 방어 기여 보상'}
           </p>
-          <p className={clsx('text-2xl font-black', result.reward > 0 ? 'text-pi-light' : 'text-slate-400')}>
-            {formatSignedPi(result.reward)}
+          <p className={clsx('text-2xl font-black tabular-nums', result.reward > 0 ? 'text-pi-light' : 'text-slate-400')}>
+            {formatSignedPi(result.reward > 0 ? displayReward : result.reward)}
           </p>
           {result.reward > 0 && (
             <p className="text-xs text-amber-700">
@@ -193,6 +214,14 @@ export default function ResultPage() {
             {result.streak}
             {t.streakSuffix}
           </span>
+          {profile && profile.setsCompleted > 0 && (
+            <span className="chip border border-slate-200 bg-slate-50 text-slate-700">
+              <ShieldCheck className="h-3.5 w-3.5 text-brand" />
+              {lang === 'en'
+                ? `${profile.setsCompleted * 5} checks defended`
+                : `누적 ${profile.setsCompleted * 5}문항 방어`}
+            </span>
+          )}
         </div>
       </section>
 
@@ -596,6 +625,7 @@ function Banner({
 }
 
 function ResultItem({ n, r, t, lang }: { n: number; r: MissionResult; t: (typeof RESULT_TEXT)['ko']; lang: 'ko' | 'en' }) {
+  const [open, setOpen] = useState(!r.matched || r.excludedFast);
   const total = r.tally.A + r.tally.B;
   const isSingle = r.mode === 'single';
   const labelOf = (c: 'A' | 'B' | null) => {
@@ -614,7 +644,11 @@ function ResultItem({ n, r, t, lang }: { n: number; r: MissionResult; t: (typeof
       : r.aiTell;
   return (
     <article className="card space-y-3">
-      <header className="flex items-center gap-2">
+      <button
+        type="button"
+        onClick={() => setOpen((v) => !v)}
+        className="flex w-full items-center gap-2 text-left"
+      >
         <span className="chip bg-slate-100 text-slate-700">
           {r.kind === 'image' ? <ImageIcon className="h-3.5 w-3.5 text-brand" /> : <Sparkles className="h-3.5 w-3.5 text-brand" />}Q{n} ·{' '}
           {r.kind === 'image' ? t.imageLabel : t.textLabel}
@@ -631,72 +665,77 @@ function ResultItem({ n, r, t, lang }: { n: number; r: MissionResult; t: (typeof
             {lang === 'en' ? 'HARD' : '고난도'}
           </span>
         )}
-        <span className="ml-auto">
+        <span className="ml-auto flex items-center gap-1.5">
           {r.matched ? <CheckCircle2 className="h-5 w-5 text-human-dark" /> : <XCircle className="h-5 w-5 text-red-500" />}
+          <ChevronDown className={clsx('h-4 w-4 text-slate-400 transition-transform', open && 'rotate-180')} />
         </span>
-      </header>
+      </button>
 
-      <div className="grid grid-cols-3 gap-2 text-center text-xs">
-        <Cell label={t.myChoice} value={labelOf(r.choice)} highlight={r.matched} />
-        <Cell label={t.consensusLabel} value={labelOf(r.consensus)} />
-        <Cell label={t.actualOrigin} value={r.humanSide ? labelOf(r.humanSide) : '—'} />
-      </div>
+      {open && (
+        <>
+          <div className="grid grid-cols-3 gap-2 text-center text-xs">
+            <Cell label={t.myChoice} value={labelOf(r.choice)} highlight={r.matched} />
+            <Cell label={t.consensusLabel} value={labelOf(r.consensus)} />
+            <Cell label={t.actualOrigin} value={r.humanSide ? labelOf(r.humanSide) : '—'} />
+          </div>
 
-      {/* 투표 분포 */}
-      <div>
-        <div className="flex h-2.5 overflow-hidden rounded-full bg-slate-100">
-          <div className="bg-brand" style={{ width: `${(r.tally.A / total) * 100}%` }} />
-          <div className="bg-amber-400" style={{ width: `${(r.tally.B / total) * 100}%` }} />
-        </div>
-        <div className="mt-1.5 flex justify-between text-xs text-slate-500">
-          <span>
-            {aLabel} {r.tally.A}
-            {t.votesUnit}
-          </span>
-          <span>
-            {t.reactionLabel}
-            {(r.reactionMs / 1000).toFixed(1)}
-            {t.secUnit}
-          </span>
-          <span>
-            {bLabel} {r.tally.B}
-            {t.votesUnit}
-          </span>
-        </div>
-      </div>
+          {/* 투표 분포 */}
+          <div>
+            <div className="flex h-2.5 overflow-hidden rounded-full bg-slate-100">
+              <div className="bg-brand" style={{ width: `${(r.tally.A / total) * 100}%` }} />
+              <div className="bg-amber-400" style={{ width: `${(r.tally.B / total) * 100}%` }} />
+            </div>
+            <div className="mt-1.5 flex justify-between text-xs text-slate-500">
+              <span>
+                {aLabel} {r.tally.A}
+                {t.votesUnit}
+              </span>
+              <span>
+                {t.reactionLabel}
+                {(r.reactionMs / 1000).toFixed(1)}
+                {t.secUnit}
+              </span>
+              <span>
+                {bLabel} {r.tally.B}
+                {t.votesUnit}
+              </span>
+            </div>
+          </div>
 
-      {r.fooledCount !== undefined && !r.ownMission && (
-        <p
-          className={clsx(
-            'flex items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-bold',
-            r.fooledCount >= 4
-              ? 'bg-rose-50 text-rose-700'
-              : r.fooledCount === 0
-                ? 'bg-emerald-50 text-emerald-700'
-                : 'bg-slate-50 text-slate-600',
+          {r.fooledCount !== undefined && !r.ownMission && (
+            <p
+              className={clsx(
+                'flex items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-bold',
+                r.fooledCount >= 4
+                  ? 'bg-rose-50 text-rose-700'
+                  : r.fooledCount === 0
+                    ? 'bg-emerald-50 text-emerald-700'
+                    : 'bg-slate-50 text-slate-600',
+              )}
+            >
+              {r.fooledCount >= 4 ? <AlertTriangle className="h-3.5 w-3.5" /> : <Users className="h-3.5 w-3.5" />}
+              {r.fooledCount === 0
+                ? lang === 'en'
+                  ? `All ${total} verifiers saw through it`
+                  : `${total}명 모두 간파한 문제예요`
+                : lang === 'en'
+                  ? `${r.fooledCount} of ${total} people were fooled by the AI${r.fooledCount >= 4 ? '!' : ''}`
+                  : `${total}명 중 ${r.fooledCount}명이 AI에 속았어요${r.fooledCount >= 4 ? '!' : ''}`}
+              {r.matched && r.fooledCount >= 4 && (
+                <span className="ml-auto text-[11px] text-rose-500">{lang === 'en' ? 'You nailed it 👏' : '당신은 간파 👏'}</span>
+              )}
+            </p>
           )}
-        >
-          {r.fooledCount >= 4 ? <AlertTriangle className="h-3.5 w-3.5" /> : <Users className="h-3.5 w-3.5" />}
-          {r.fooledCount === 0
-            ? lang === 'en'
-              ? `All ${total} verifiers saw through it`
-              : `${total}명 모두 간파한 문제예요`
-            : lang === 'en'
-              ? `${r.fooledCount} of ${total} people were fooled by the AI${r.fooledCount >= 4 ? '!' : ''}`
-              : `${total}명 중 ${r.fooledCount}명이 AI에 속았어요${r.fooledCount >= 4 ? '!' : ''}`}
-          {r.matched && r.fooledCount >= 4 && (
-            <span className="ml-auto text-[11px] text-rose-500">{lang === 'en' ? 'You nailed it 👏' : '당신은 간파 👏'}</span>
-          )}
-        </p>
+
+          <p className="rounded-xl border border-slate-100 bg-slate-50 p-3.5 text-[13px] leading-relaxed text-slate-700">
+            <span className="mb-1 flex items-center gap-1 font-bold text-brand">
+              <Sparkles className="h-3.5 w-3.5" />
+              {t.aiTellLabel}
+            </span>
+            {aiTell}
+          </p>
+        </>
       )}
-
-      <p className="rounded-xl border border-slate-100 bg-slate-50 p-3.5 text-[13px] leading-relaxed text-slate-700">
-        <span className="mb-1 flex items-center gap-1 font-bold text-brand">
-          <Sparkles className="h-3.5 w-3.5" />
-          {t.aiTellLabel}
-        </span>
-        {aiTell}
-      </p>
     </article>
   );
 }
