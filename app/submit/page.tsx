@@ -5,6 +5,7 @@ import Link from 'next/link';
 import {
   AlertTriangle,
   CheckCircle2,
+  ClipboardPaste,
   FileText,
   History,
   ImagePlus,
@@ -12,9 +13,11 @@ import {
   Loader2,
   Lock,
   ScanFace,
+  ShieldCheck,
   Sparkles,
   Upload,
   X,
+  Zap,
 } from 'lucide-react';
 import clsx from 'clsx';
 import type { DraftResponse, MissionKind, MissionMode, MyMissionItem, PaymentCompleteResponse } from '@/types';
@@ -388,6 +391,41 @@ export default function SubmitPage() {
     }
   };
 
+  const pasteFromClipboard = async (side: 'A' | 'B') => {
+    try {
+      const clip = await navigator.clipboard.readText();
+      if (!clip?.trim()) {
+        setError(en ? 'Clipboard is empty.' : '클립보드에 복사된 내용이 없습니다.');
+        return;
+      }
+      (side === 'A' ? setTextA : setTextB)(clip.trim().slice(0, TEXT_MAX));
+      setError(null);
+      touch();
+    } catch {
+      setError(en ? 'Clipboard permission denied. Please paste manually.' : '클립보드 접근이 제한되었습니다. 입력칸에 직접 붙여넣어 주세요.');
+    }
+  };
+
+  const preCheck = (() => {
+    if (kind !== 'text') return null;
+    const raw = textA.trim();
+    if (raw.length < 12) return null;
+    const signals: string[] = [];
+    if (/https?:\/\/\S+|\.(shop|xyz|top|click|buzz|link)\b|bit\.ly|han\.gl/i.test(raw)) {
+      signals.push(en ? 'External/shortened URL detected — verify domain before clicking' : '외부·단축 URL 감지 — 공식 도메인이 아니면 클릭 주의');
+    }
+    if (/(예약금|선입금|텔레그램|신분증|주소\s*재입력|배송\s*보류|계좌\s*이체|deposit|telegram|verify\s*id|urgent)/i.test(raw)) {
+      signals.push(en ? 'Urgency or advance payment/ID request pattern detected' : '선입금·신분증·메신저 유도 등 사기 빈출 패턴 감지');
+    }
+    if (/(잊을 수 없는|최고의 선택|적극 추천|완벽한|unforgettable|highly recommend|flawless)/i.test(raw)) {
+      signals.push(en ? 'Generic AI-like promotional phrasing without concrete details' : '구체적 디테일보다 AI 특유의 추상적 홍보/과장 문구 포함');
+    }
+    return {
+      risk: signals.length > 0,
+      signals,
+    };
+  })();
+
   const validation = (() => {
     if (kind === 'text') {
       if (textA.trim().length < TEXT_MIN) {
@@ -693,6 +731,16 @@ export default function SubmitPage() {
                         : `비교 문장 ${side}`;
                   return (
                     <Field key={side} label={label} hint={`${value.trim().length}/${TEXT_MAX}`}>
+                      <div className="mb-1.5 flex justify-end">
+                        <button
+                          type="button"
+                          onClick={() => void pasteFromClipboard(side)}
+                          className="inline-flex items-center gap-1 rounded-full border border-slate-200 bg-white px-2.5 py-1 text-[11px] font-bold text-slate-600 shadow-sm transition hover:border-brand/40 hover:text-brand"
+                        >
+                          <ClipboardPaste className="h-3 w-3" />
+                          {en ? 'Paste Clipboard / URL' : '클립보드 · URL 붙여넣기'}
+                        </button>
+                      </div>
                       <textarea
                         value={value}
                         maxLength={TEXT_MAX}
@@ -703,14 +751,46 @@ export default function SubmitPage() {
                         }}
                         placeholder={
                           en
-                            ? `Paste 2–4 sentences (${TEXT_MIN}+ chars) for clearer consensus`
-                            : `화법·문맥이 드러나는 2~4문장을 입력하세요 (${TEXT_MIN}자 이상)`
+                            ? `Paste text, message or URL (${TEXT_MIN}+ chars) for instant pre-check & 10-human verdict`
+                            : `의심 문자·후기·URL 링크를 붙여넣으세요 (${TEXT_MIN}자 이상)`
                         }
                         className="input resize-none leading-relaxed"
                       />
                     </Field>
                   );
                 })}
+                {preCheck && (
+                  <div
+                    className={clsx(
+                      'space-y-1.5 rounded-2xl border p-3 text-xs',
+                      preCheck.risk
+                        ? 'border-amber-200 bg-amber-50/90 text-amber-950'
+                        : 'border-emerald-200 bg-emerald-50/80 text-emerald-950',
+                    )}
+                  >
+                    <p className="flex items-center gap-1.5 font-extrabold">
+                      {preCheck.risk ? (
+                        <Zap className="h-3.5 w-3.5 text-amber-600" />
+                      ) : (
+                        <ShieldCheck className="h-3.5 w-3.5 text-human-dark" />
+                      )}
+                      {en ? 'Instant 1st Pre-Check' : '⚡ 1차 즉시 예비 스캔'}
+                    </p>
+                    {preCheck.risk ? (
+                      <ul className="list-disc space-y-0.5 pl-4 text-[11px] font-medium">
+                        {preCheck.signals.map((sig) => (
+                          <li key={sig}>{sig}</li>
+                        ))}
+                      </ul>
+                    ) : (
+                      <p className="text-[11px] font-medium">
+                        {en
+                          ? 'No obvious keyword/URL traps found. Submit below for 10-human context verification!'
+                          : '기계적 키워드·단축 URL 이상은 없어요. 아래 10인 인간 패널에게 최종 문맥 판별을 맡겨보세요!'}
+                      </p>
+                    )}
+                  </div>
+                )}
               </div>
             ) : (
               <div className={clsx('grid gap-3', mode === 'single' ? 'grid-cols-1' : 'grid-cols-2')}>
