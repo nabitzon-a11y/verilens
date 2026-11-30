@@ -163,6 +163,9 @@ export default function HomePage() {
         { href: '/submit?tpl=smishing', label: hub.chipSmishing },
         { href: '/submit?tpl=listing', label: hub.chipListing },
         { href: '/submit?tpl=review', label: hub.chipReview },
+        { href: '/submit?tpl=realestate', label: en ? '🏠 Rental Room' : '🏠 원룸매물' },
+        { href: '/submit?tpl=job', label: en ? '💼 Job/Invest' : '💼 알바/투자' },
+        { href: '/submit?tpl=social', label: en ? '🎭 SNS Check' : '🎭 SNS/프로필' },
         { href: '/alerts', label: hub.chipAlerts },
       ].map((chip) => (
         <Link

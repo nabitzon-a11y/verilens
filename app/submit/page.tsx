@@ -30,6 +30,129 @@ import { errorMessage, formatDateTime } from '@/lib/format';
 import { ACCEPTED_IMAGE_TYPES, compressImage } from '@/lib/image';
 import { paySubmissionFee } from '@/lib/piSdk';
 
+const SUBMIT_TEMPLATES = [
+  {
+    id: 'smishing',
+    featured: true,
+    icon: '🚨',
+    ko: '스미싱 · 사기 문자',
+    en: 'Smishing / Scam',
+    subKo: '의심 문자 · 링크 판별',
+    subEn: 'Check 1 suspicious text',
+    mode: 'single' as const,
+    kind: 'text' as const,
+    srcKo: 'SNS 게시글',
+    srcEn: 'Social Post',
+    promptKo: '이 문자/메시지, 실제 안내일까요 스미싱 사기일까요?',
+    promptEn: 'Is this message a real notice or an AI/phishing scam?',
+  },
+  {
+    id: 'listing',
+    featured: true,
+    icon: '📸',
+    ko: '중고매물 · 사진',
+    en: 'Listing Photo',
+    subKo: '합성·도용 사진 판별',
+    subEn: 'Check 1 photo',
+    mode: 'single' as const,
+    kind: 'image' as const,
+    srcKo: '',
+    srcEn: '',
+    promptKo: '이 매물 사진, 실제 촬영본일까요 AI 합성일까요?',
+    promptEn: 'Is this listing photo real or AI-manipulated?',
+  },
+  {
+    id: 'review',
+    featured: true,
+    icon: '⭐',
+    ko: '가짜 리뷰 판별',
+    en: 'Fake Review',
+    subKo: '실제 후기 vs AI 조작',
+    subEn: 'Real buyer vs AI',
+    mode: 'single' as const,
+    kind: 'text' as const,
+    srcKo: '쇼핑몰 상품평',
+    srcEn: 'Product Review',
+    promptKo: '실제 구매자 후기일까요, AI 생성 리뷰일까요?',
+    promptEn: 'Is this a real buyer review or AI-generated?',
+  },
+  {
+    id: 'tone',
+    featured: true,
+    icon: '✍️',
+    ko: 'A/B 비교 테스트',
+    en: 'A/B Compare',
+    subKo: '둘 중 더 자연스러운 것',
+    subEn: 'Compare 2 versions',
+    mode: 'compare' as const,
+    kind: 'text' as const,
+    srcKo: '커뮤니티 답변',
+    srcEn: 'Forum Reply',
+    promptKo: '어느 쪽이 실제 사람이 직접 쓴 글일까요?',
+    promptEn: 'Which one reads like a real human wrote it?',
+  },
+  {
+    id: 'realestate',
+    featured: false,
+    icon: '🏠',
+    ko: '원룸 · 허위매물',
+    en: 'Rental / Room',
+    subKo: '집 사진 실사 검증',
+    subEn: 'Verify room photo',
+    mode: 'single' as const,
+    kind: 'image' as const,
+    srcKo: '',
+    srcEn: '',
+    promptKo: '이 원룸/부동산 사진, 실제 집일까요 보정·AI 이미지일까요?',
+    promptEn: 'Is this rental room photo real or AI-edited?',
+  },
+  {
+    id: 'job',
+    featured: false,
+    icon: '💼',
+    ko: '알바 · 부업 · 투자',
+    en: 'Job / Investment',
+    subKo: '고수익 유도글 판별',
+    subEn: 'Check offer message',
+    mode: 'single' as const,
+    kind: 'text' as const,
+    srcKo: '커뮤니티 답변',
+    srcEn: 'Forum Reply',
+    promptKo: '이 알바/부업/투자 안내글, 정상 공고일까요 사기·AI 문구일까요?',
+    promptEn: 'Is this job/investment offer genuine or an AI scam?',
+  },
+  {
+    id: 'social',
+    featured: false,
+    icon: '🎭',
+    ko: 'SNS · 프로필 글',
+    en: 'SNS / Bio Check',
+    subKo: '사칭 계정·감성글 판별',
+    subEn: 'Check bio or post',
+    mode: 'single' as const,
+    kind: 'text' as const,
+    srcKo: 'SNS 게시글',
+    srcEn: 'Social Post',
+    promptKo: '이 SNS 글/프로필 소개, 실제 사람이 쓴 것일까요 AI일까요?',
+    promptEn: 'Was this social post/bio written by a real human or AI?',
+  },
+  {
+    id: 'shop',
+    featured: false,
+    icon: '🛍️',
+    ko: '쇼핑몰 상품컷',
+    en: 'Product Photo',
+    subKo: '실물 촬영 vs AI 컷',
+    subEn: 'Real item vs AI cut',
+    mode: 'single' as const,
+    kind: 'image' as const,
+    srcKo: '',
+    srcEn: '',
+    promptKo: '이 상품 사진, 실제 촬영본일까요 AI 생성 이미지일까요?',
+    promptEn: 'Is this product photo an actual shot or AI-generated?',
+  },
+] as const;
+
 type Stage = 'creating' | 'approving' | 'signing' | 'completing';
 
 const STAGE_LABEL: Record<'ko' | 'en', Record<Stage | 'draft', string>> = {
@@ -323,25 +446,14 @@ export default function SubmitPage() {
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     if (params.get('tier') === 'free') setSubmitTier('community');
-    const tpl = params.get('tpl');
-    if (tpl === 'smishing') {
-      setActiveTpl('smishing');
-      setMode('single');
-      setKind('text');
-      setSourceLabel(en ? 'Social Post' : 'SNS 게시글');
-      setPrompt(en ? 'Is this message a real notice or an AI/phishing scam?' : '이 문자/메시지, 실제 안내일까요 스미싱 사기일까요?');
-    } else if (tpl === 'listing') {
-      setActiveTpl('listing');
-      setMode('single');
-      setKind('image');
-      setSourceLabel('');
-      setPrompt(en ? 'Is this listing photo real or AI-manipulated?' : '이 매물 사진, 실제 촬영본일까요 AI 합성일까요?');
-    } else if (tpl === 'review') {
-      setActiveTpl('review');
-      setMode('single');
-      setKind('text');
-      setSourceLabel(en ? 'Product Review' : '쇼핑몰 상품평');
-      setPrompt(en ? 'Is this a real buyer review or AI-generated?' : '실제 구매자 후기일까요, AI 생성 리뷰일까요?');
+    const tplId = params.get('tpl');
+    const matched = tplId ? SUBMIT_TEMPLATES.find((x) => x.id === tplId) : undefined;
+    if (matched) {
+      setActiveTpl(matched.id);
+      setMode(matched.mode);
+      setKind(matched.kind);
+      setSourceLabel(en ? matched.srcEn : matched.srcKo);
+      setPrompt(en ? matched.promptEn : matched.promptKo);
     }
     const prefillText = params.get('text')?.trim();
     if (prefillText) {
@@ -600,72 +712,13 @@ export default function SubmitPage() {
         </section>
       ) : (
         <div className="space-y-3.5">
-          {/* Step 1: 무엇을 확인할까요? (4대 목적 카드) */}
+          {/* Step 1: 무엇을 확인할까요? (핵심 4대 카드 + 실생활 4종 확장 칩) */}
           <section className="space-y-2">
             <p className="px-1 text-xs font-extrabold uppercase tracking-wide text-slate-500">
               {en ? '1. What would you like to check?' : '1. 무엇을 확인하고 싶나요?'}
             </p>
             <div className="grid grid-cols-2 gap-2">
-              {(
-                [
-                  {
-                    id: 'smishing',
-                    icon: '🚨',
-                    ko: '스미싱 · 사기 문자',
-                    en: 'Smishing / Scam',
-                    subKo: '의심 문자 1개 판별',
-                    subEn: 'Check 1 suspicious text',
-                    mode: 'single' as const,
-                    kind: 'text' as const,
-                    srcKo: 'SNS 게시글',
-                    srcEn: 'Social Post',
-                    promptKo: '이 문자/메시지, 실제 안내일까요 스미싱 사기일까요?',
-                    promptEn: 'Is this message a real notice or an AI/phishing scam?',
-                  },
-                  {
-                    id: 'listing',
-                    icon: '📸',
-                    ko: '중고매물 · 사진',
-                    en: 'Listing Photo',
-                    subKo: '합성·도용 사진 판별',
-                    subEn: 'Check 1 photo',
-                    mode: 'single' as const,
-                    kind: 'image' as const,
-                    srcKo: '',
-                    srcEn: '',
-                    promptKo: '이 매물 사진, 실제 촬영본일까요 AI 합성일까요?',
-                    promptEn: 'Is this listing photo real or AI-manipulated?',
-                  },
-                  {
-                    id: 'review',
-                    icon: '⭐',
-                    ko: '가짜 리뷰 판별',
-                    en: 'Fake Review',
-                    subKo: '실제 후기 vs AI 조작',
-                    subEn: 'Real buyer vs AI',
-                    mode: 'single' as const,
-                    kind: 'text' as const,
-                    srcKo: '쇼핑몰 상품평',
-                    srcEn: 'Product Review',
-                    promptKo: '실제 구매자 후기일까요, AI 생성 리뷰일까요?',
-                    promptEn: 'Is this a real buyer review or AI-generated?',
-                  },
-                  {
-                    id: 'tone',
-                    icon: '✍️',
-                    ko: 'A/B 비교 테스트',
-                    en: 'A/B Compare',
-                    subKo: '둘 중 더 자연스러운 것',
-                    subEn: 'Compare 2 versions',
-                    mode: 'compare' as const,
-                    kind: 'text' as const,
-                    srcKo: '커뮤니티 답변',
-                    srcEn: 'Forum Reply',
-                    promptKo: '어느 쪽이 실제 사람이 직접 쓴 글일까요?',
-                    promptEn: 'Which one reads like a real human wrote it?',
-                  },
-                ] as const
-              ).map((tpl) => {
+              {SUBMIT_TEMPLATES.filter((tpl) => tpl.featured).map((tpl) => {
                 const selected = activeTpl === tpl.id;
                 return (
                   <button
@@ -693,6 +746,33 @@ export default function SubmitPage() {
                     <span className="mt-0.5 text-[11px] font-medium text-slate-500">
                       {en ? tpl.subEn : tpl.subKo}
                     </span>
+                  </button>
+                );
+              })}
+            </div>
+            <div className="flex items-center gap-1.5 overflow-x-auto pb-0.5 no-scrollbar">
+              {SUBMIT_TEMPLATES.filter((tpl) => !tpl.featured).map((tpl) => {
+                const selected = activeTpl === tpl.id;
+                return (
+                  <button
+                    key={tpl.id}
+                    type="button"
+                    onClick={() => {
+                      setActiveTpl(tpl.id);
+                      setMode(tpl.mode);
+                      setKind(tpl.kind);
+                      setPrompt(en ? tpl.promptEn : tpl.promptKo);
+                      setSourceLabel(en ? tpl.srcEn : tpl.srcKo);
+                      touch();
+                    }}
+                    className={clsx(
+                      'shrink-0 whitespace-nowrap rounded-full border px-3 py-1.5 text-xs font-bold transition',
+                      selected
+                        ? 'border-brand bg-brand text-white shadow-sm'
+                        : 'border-slate-200 bg-white text-slate-700 hover:border-brand/40 hover:text-brand',
+                    )}
+                  >
+                    {tpl.icon} {en ? tpl.en : tpl.ko}
                   </button>
                 );
               })}
