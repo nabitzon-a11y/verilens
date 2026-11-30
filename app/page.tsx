@@ -102,12 +102,12 @@ export default function HomePage() {
             : scrollToLogin()
         }
         disabled={starting}
-        className="group relative flex flex-col justify-between overflow-hidden rounded-3xl bg-gradient-to-br from-brand to-[#58228B] p-3.5 text-left text-white shadow-[0_8px_22px_rgba(112,60,144,0.28)] transition active:scale-[0.98]"
+        className="group relative flex flex-col justify-between overflow-hidden rounded-3xl bg-gradient-to-br from-brand to-[#58228B] p-3 text-left text-white shadow-[0_8px_22px_rgba(112,60,144,0.28)] transition active:scale-[0.98]"
       >
         <div className="pointer-events-none absolute -right-5 -top-5 h-20 w-20 rounded-full bg-white/10 blur-xl" />
         <div className="flex items-center justify-between">
-          <span className="flex h-9 w-9 items-center justify-center rounded-2xl bg-white/15 backdrop-blur-sm">
-            {starting ? <Loader2 className="h-5 w-5 animate-spin" /> : <ScanFace className="h-5 w-5" />}
+          <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-white/15 backdrop-blur-sm">
+            {starting ? <Loader2 className="h-4 w-4 animate-spin" /> : <ScanFace className="h-4 w-4" />}
           </span>
           {sessionActive ? (
             <span className="rounded-full bg-white/20 px-2 py-0.5 font-mono text-[11px] font-bold">
@@ -117,9 +117,9 @@ export default function HomePage() {
             <ChevronRight className="h-4 w-4 text-white/75 transition group-hover:translate-x-0.5" />
           )}
         </div>
-        <div className="mt-2.5">
-          <p className="text-[17px] font-black leading-tight tracking-tight">{hub.verifyTitle}</p>
-          <p className="mt-1 text-[13px] font-semibold text-white/90">
+        <div className="mt-2">
+          <p className="truncate text-[15px] font-black leading-tight tracking-tight">{hub.verifyTitle}</p>
+          <p className="mt-0.5 truncate text-xs font-semibold text-white/90">
             {sessionActive ? hub.verifyResumeSub : hub.verifySub}
           </p>
         </div>
@@ -127,11 +127,11 @@ export default function HomePage() {
 
       <Link
         href="/submit"
-        className="group flex flex-col justify-between rounded-3xl border border-amber-200/90 bg-gradient-to-br from-amber-50/55 via-white to-white p-3.5 text-left shadow-[0_6px_18px_rgba(224,168,66,0.12)] transition hover:border-amber-300 active:scale-[0.98]"
+        className="group flex flex-col justify-between rounded-3xl border border-amber-200/90 bg-gradient-to-br from-amber-50/55 via-white to-white p-3 text-left shadow-[0_6px_18px_rgba(224,168,66,0.12)] transition hover:border-amber-300 active:scale-[0.98]"
       >
         <div className="flex items-center justify-between">
-          <span className="flex h-9 w-9 items-center justify-center rounded-2xl bg-amber-50 text-pi-light">
-            <FilePlus2 className="h-5 w-5" />
+          <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-amber-50 text-pi-light">
+            <FilePlus2 className="h-4 w-4" />
           </span>
           {profile && profile.freeSubmitTickets > 0 ? (
             <span className="chip bg-brand text-[11px] font-bold text-white">
@@ -145,11 +145,11 @@ export default function HomePage() {
             <ChevronRight className="h-4 w-4 text-slate-300 transition group-hover:translate-x-0.5" />
           )}
         </div>
-        <div className="mt-2.5">
-          <p className="text-[17px] font-black leading-tight tracking-tight text-slate-900">
+        <div className="mt-2">
+          <p className="truncate text-[15px] font-black leading-tight tracking-tight text-slate-900">
             {hub.submitTitle}
           </p>
-          <p className="mt-1 text-[13px] font-semibold text-slate-600">
+          <p className="mt-0.5 truncate text-xs font-semibold text-slate-600">
             {hub.submitSub}
           </p>
         </div>
@@ -191,24 +191,24 @@ export default function HomePage() {
   );
 
   return (
-    <div className="space-y-4 pb-2">
+    <div className="space-y-2.5 pb-4">
       {modal}
 
       {/* 상단 히어로 배너 */}
-      <header className="relative overflow-hidden rounded-3xl border border-brand/15 bg-gradient-to-br from-white via-brand-soft/45 to-amber-50/60 p-3.5 shadow-[0_6px_22px_rgba(112,60,144,0.08)]">
-        <div className="pointer-events-none absolute -right-10 -top-10 h-28 w-28 rounded-full bg-brand/10 blur-2xl" />
+      <header className="relative overflow-hidden rounded-3xl border border-brand/15 bg-gradient-to-br from-white via-brand-soft/45 to-amber-50/60 p-3 shadow-[0_6px_22px_rgba(112,60,144,0.08)]">
+        <div className="pointer-events-none absolute -right-10 -top-10 h-24 w-24 rounded-full bg-brand/10 blur-2xl" />
 
         <div className="relative flex items-center justify-between gap-2">
-          <p className="text-[15px] font-black leading-snug tracking-tight text-slate-900">
+          <p className="line-clamp-2 text-[14px] font-black leading-snug tracking-tight text-slate-900">
             {hub.heroCta}
           </p>
-          <span className="shrink-0 rounded-full bg-brand/10 px-2.5 py-1 text-[11px] font-extrabold text-brand">
+          <span className="shrink-0 rounded-full bg-brand/10 px-2 py-0.5 text-[10px] font-extrabold text-brand">
             Pi Web3
           </span>
         </div>
 
         {ready && !profile && (
-          <p className="relative mt-1 text-xs font-semibold text-slate-600">
+          <p className="relative mt-0.5 truncate text-[11px] font-semibold text-slate-600">
             {en
               ? 'Try 1 sample below first · Earn Pi & submit checks in 10s'
               : '아래 실사 문제 먼저 눌러보세요 · 맞히면 Pi 적립, 의심되면 바로 의뢰'}
@@ -218,7 +218,7 @@ export default function HomePage() {
         {ready && profile && (
           <Link
             href="/my"
-            className="relative mt-2.5 block space-y-1.5 rounded-2xl border border-white/80 bg-white/95 px-3 py-2 shadow-sm transition hover:border-brand/30"
+            className="relative mt-2 block space-y-1 rounded-2xl border border-white/80 bg-white/95 px-2.5 py-1.5 shadow-sm transition hover:border-brand/30"
           >
             <div className="flex items-center justify-between gap-2">
               <div className="flex min-w-0 items-center gap-2">
@@ -511,7 +511,7 @@ function TeaserQuizCard({
   };
 
   return (
-    <section className="card space-y-3 rounded-3xl border border-slate-200/80 bg-white p-4 shadow-[0_4px_20px_rgba(15,23,42,0.05)]">
+    <section className="card space-y-2 rounded-3xl border border-slate-200/80 bg-white p-3 shadow-[0_4px_20px_rgba(15,23,42,0.05)]">
       <div className="flex items-center justify-between gap-2">
         <div className="flex min-w-0 items-center gap-1.5">
           <span className="chip shrink-0 bg-brand text-white">
@@ -525,14 +525,14 @@ function TeaserQuizCard({
         <button
           type="button"
           onClick={nextTeaser}
-          className="inline-flex items-center gap-1 rounded-full border border-slate-200 bg-slate-50 px-2.5 py-1 text-[11px] font-bold text-slate-600 transition hover:bg-slate-100"
+          className="inline-flex shrink-0 items-center gap-1 rounded-full border border-slate-200 bg-slate-50 px-2.5 py-1 text-[11px] font-bold text-slate-600 transition hover:bg-slate-100"
         >
           <RotateCw className="h-3 w-3" />
           {hub.nextPhoto}
         </button>
       </div>
 
-      <p className="text-[15px] font-extrabold text-slate-900">{copy.question}</p>
+      <p className="text-[14px] font-extrabold leading-snug text-slate-900">{copy.question}</p>
 
       <div className="relative grid grid-cols-2 gap-2.5">
         {(['A', 'B'] as const).map((side) => {
@@ -588,7 +588,7 @@ function TeaserQuizCard({
                 <ZoomIn className="h-3.5 w-3.5" />
               </span>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={src} alt={`Sample ${side}`} draggable={false} className="aspect-[4/3] w-full select-none object-cover" />
+              <img src={src} alt={`Sample ${side}`} draggable={false} className="aspect-[16/10] w-full select-none object-cover" />
             </button>
           );
         })}

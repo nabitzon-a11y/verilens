@@ -35,7 +35,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <AppProvider>
           <DemoBanner />
           <TopBar />
-          <main className="mx-auto max-w-md px-4 pb-10 pt-4">{children}</main>
+          <main className="mx-auto max-w-md px-4 pb-20 pt-3">{children}</main>
         </AppProvider>
       </body>
     </html>
