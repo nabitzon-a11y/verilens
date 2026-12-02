@@ -5,9 +5,22 @@ import { TopBar } from '@/components/TopBar';
 import './globals.css';
 
 export const metadata: Metadata = {
+  metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL ?? 'https://verilens-main.vercel.app'),
   title: 'VeriLens — 인간 직관 기반 AI 진위 판별',
   description: '검증된 인간의 직관으로 AI 합성물과 딥페이크를 가려내고 Pi 로 보상받는 크라우드 판별 플랫폼',
   applicationName: 'VeriLens',
+  openGraph: {
+    title: 'VeriLens — Real or AI? 5초 실사 판별',
+    description: '둘 중 진짜는? 10명의 인간 직관으로 AI 가짜와 스미싱을 가려내고 Pi 보상을 받으세요.',
+    images: [{ url: '/og-preview.png', width: 1200, height: 630, alt: 'VeriLens Real vs AI Photo Challenge' }],
+    type: 'website',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'VeriLens — Real or AI? 5초 실사 판별',
+    description: '둘 중 진짜는? 10명의 인간 직관으로 AI 가짜와 스미싱을 가려내고 Pi 보상을 받으세요.',
+    images: ['/og-preview.png'],
+  },
 };
 
 export const viewport: Viewport = {
