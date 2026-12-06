@@ -480,7 +480,7 @@ export async function submitMissionSet(
         referralRewarded: validRefUid ? true : user.referralRewarded,
         dailyTrustDate: today,
         dailyTrustGained: todayGained + Math.max(0, trustDelta),
-        recentMissionIds: [...(user.recentMissionIds ?? []).filter((id) => !set.missionIds.includes(id)), ...set.missionIds].slice(-45),
+        recentMissionIds: [...(user.recentMissionIds ?? []).filter((id) => !set.missionIds.includes(id)), ...set.missionIds].slice(-90),
         updatedAt: completedAt,
       };
 

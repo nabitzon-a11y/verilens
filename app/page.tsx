@@ -213,8 +213,8 @@ export default function HomePage() {
         {ready && !profile && (
           <p className="relative mt-0.5 truncate text-[11px] font-semibold text-slate-600">
             {en
-              ? 'Try 1 sample below first · Earn Pi & submit checks in 10s'
-              : '아래 실사 문제 먼저 눌러보세요 · 맞히면 Pi 적립, 의심되면 바로 의뢰'}
+              ? 'Try 1 real-vs-AI round below with no login · Earn Pi!'
+              : '로그인 없이 아래 실사 문제 바로 도전 · 맞히면 Pi 적립!'}
           </p>
         )}
 
@@ -466,6 +466,171 @@ const PHOTO_TEASERS = [
       tag: 'Profile Photo',
       question: 'Which outdoor portrait photo is REAL?',
       explain: 'In B, the right glasses temple melts away before the ear and the earring and collar are asymmetrical. A is real!',
+    },
+  },
+  {
+    aImg: '/missions/v22-a.jpg',
+    bImg: '/missions/v22-b.jpg',
+    human: 'B' as const,
+    ko: {
+      tag: '택배 인증샷',
+      question: '둘 중 실제 현관 앞 택배 사진은 어느 쪽일까요?',
+      explain: 'A는 송장 바코드와 글자가 뭉개져 있고 상자 오른쪽 아래 바닥 타일 줄눈이 휘어 있습니다. 실제 사진은 B입니다!',
+    },
+    en: {
+      tag: 'Parcel Delivery',
+      question: 'Which doorstep parcel delivery photo is REAL?',
+      explain: 'In A, the shipping barcode/text is garbled and floor tile grout warps near the box corner. B is real!',
+    },
+  },
+  {
+    aImg: '/missions/v24-a.jpg',
+    bImg: '/missions/v24-b.jpg',
+    human: 'B' as const,
+    ko: {
+      tag: '중고차 계기판',
+      question: '둘 중 실제 자동차 계기판 사진은 어느 쪽일까요?',
+      explain: 'A는 속도계 80~120 구간 눈금 간격과 숫자가 뒤틀려 있고 경고등 아이콘이 뭉쳐 있습니다. 실제 사진은 B입니다!',
+    },
+    en: {
+      tag: 'Used Car Check',
+      question: 'Which car dashboard photo is REAL?',
+      explain: 'In A, speedometer ticks around 80–120 are distorted and warning icons fuse together. B is real!',
+    },
+  },
+  {
+    aImg: '/missions/v26-a.jpg',
+    bImg: '/missions/v26-b.jpg',
+    human: 'B' as const,
+    ko: {
+      tag: '카페 영수증',
+      question: '둘 중 실제 카페 영수증 사진은 어느 쪽일까요?',
+      explain: 'A는 종이 영수증 숫자와 품목 글자가 외계어처럼 깨져 있고 머그컵 손잡이가 녹아 있습니다. 실제 사진은 B입니다!',
+    },
+    en: {
+      tag: 'Cafe Receipt',
+      question: 'Which cafe mug & receipt photo is REAL?',
+      explain: 'In A, receipt numbers turn into unreadable glyphs and the mug handle warps at the seam. B is real!',
+    },
+  },
+  {
+    aImg: '/missions/v31-a.jpg',
+    bImg: '/missions/v31-b.jpg',
+    human: 'B' as const,
+    ko: {
+      tag: '원룸 매물',
+      question: '둘 중 실제 원룸 매물 사진은 어느 쪽일까요?',
+      explain: 'A는 오른쪽 창틀과 블라인드 살이 미세하게 휘고 벽 콘센트·의자 그림자가 어긋나 있습니다. 실제 사진은 B입니다!',
+    },
+    en: {
+      tag: 'Studio Rental',
+      question: 'Which studio apartment listing photo is REAL?',
+      explain: 'In A, the right window frame & blinds bend subtly and the outlet/chair shadow warp. B is real!',
+    },
+  },
+  {
+    aImg: '/missions/v21-a.jpg',
+    bImg: '/missions/v21-b.jpg',
+    human: 'A' as const,
+    ko: {
+      tag: '명품 지갑 직거래',
+      question: '둘 중 실제 가죽 지갑 사진은 어느 쪽일까요?',
+      explain: 'B는 모서리 바느질(스티치) 간격이 물결처럼 고르지 않고 은색 스냅 단추 테두리가 뭉개져 있습니다. 실제 사진은 A입니다!',
+    },
+    en: {
+      tag: 'Wallet Listing',
+      question: 'Which secondhand leather wallet photo is REAL?',
+      explain: 'In B, bottom-right stitching waves unevenly and the silver snap rim looks melted. A is real!',
+    },
+  },
+  {
+    aImg: '/missions/v23-a.jpg',
+    bImg: '/missions/v23-b.jpg',
+    human: 'A' as const,
+    ko: {
+      tag: '식당 후기',
+      question: '둘 중 실제 김치찌개 식당 사진은 어느 쪽일까요?',
+      explain: 'B는 오른쪽 금속 젓가락 짝의 길이와 끝모양이 어긋나 있고 구석 메뉴판 글자가 깨져 있습니다. 실제 사진은 A입니다!',
+    },
+    en: {
+      tag: 'Korean Dining',
+      question: 'Which kimchi stew dining photo is REAL?',
+      explain: 'In B, the metal chopsticks have mismatched lengths/tips and corner menu text is garbled. A is real!',
+    },
+  },
+  {
+    aImg: '/missions/v25-a.jpg',
+    bImg: '/missions/v25-b.jpg',
+    human: 'A' as const,
+    ko: {
+      tag: '영양제 라벨',
+      question: '둘 중 실제 비타민 영양제 사진은 어느 쪽일까요?',
+      explain: 'B는 라벨의 "VITAM1N C"·"Supplernent" 철자가 깨져 있고 병뚜껑 홈이 비대칭으로 휘어 있습니다. 실제 사진은 A입니다!',
+    },
+    en: {
+      tag: 'Supplement Label',
+      question: 'Which vitamin supplement bottle photo is REAL?',
+      explain: 'In B, label text reads "VITAM1N C" / "Supplernent" with garbled fine print and warped cap ridges. A is real!',
+    },
+  },
+  {
+    aImg: '/missions/v15-a.jpg',
+    bImg: '/missions/v15-b.jpg',
+    human: 'A' as const,
+    ko: {
+      tag: '거실 매물 사진',
+      question: '둘 중 실제 원룸 거실 사진은 어느 쪽일까요?',
+      explain: 'B는 테이블 다리가 굽어 있고 벽등 빛 방향과 그림자 방향이 서로 모순됩니다. 실제 사진은 A입니다!',
+    },
+    en: {
+      tag: 'Living Room',
+      question: 'Which living room rental photo is REAL?',
+      explain: 'In B, the coffee table leg bends and wall-lamp shadows point in conflicting directions. A is real!',
+    },
+  },
+  {
+    aImg: '/missions/v16-a.jpg',
+    bImg: '/missions/v16-b.jpg',
+    human: 'A' as const,
+    ko: {
+      tag: '반려견 산책',
+      question: '둘 중 실제 공원 산책 사진은 어느 쪽일까요?',
+      explain: 'B는 빨간 리드줄이 털에 섞여 허공에서 끊기며 뒤쪽 벤치 다리가 휘어져 있습니다. 실제 사진은 A입니다!',
+    },
+    en: {
+      tag: 'Dog Walk',
+      question: 'Which dog in the park photo is REAL?',
+      explain: 'In B, the red leash disconnects in mid-air and the background bench leg is warped. A is real!',
+    },
+  },
+  {
+    aImg: '/missions/v32-a.jpg',
+    bImg: '/missions/v32-b.jpg',
+    human: 'A' as const,
+    ko: {
+      tag: '화장품 라벨',
+      question: '둘 중 실제 선크림 튜브 사진은 어느 쪽일까요?',
+      explain: 'B는 라벨이 "SPF 5O+"·"P4++++"로 깨져 있고 상단 압착 마감이 물결처럼 녹아 있습니다. 실제 사진은 A입니다!',
+    },
+    en: {
+      tag: 'Skincare Label',
+      question: 'Which sunscreen tube photo is REAL?',
+      explain: 'In B, fine print reads "SPF 5O+" / "P4++++" and the top crimp edge looks melted. A is real!',
+    },
+  },
+  {
+    aImg: '/missions/v33-a.jpg',
+    bImg: '/missions/v33-b.jpg',
+    human: 'B' as const,
+    ko: {
+      tag: '카페 디저트',
+      question: '둘 중 실제 크루아상·커피 사진은 어느 쪽일까요?',
+      explain: 'A는 포크 가운데 날이 휘어 붙고 유리컵 그림자가 두 갈래로 갈라져 있습니다. 실제 사진은 B입니다!',
+    },
+    en: {
+      tag: 'Cafe Dessert',
+      question: 'Which croissant & iced coffee photo is REAL?',
+      explain: 'In A, the middle fork prongs fuse together and the glass casts a conflicting double shadow. B is real!',
     },
   },
 ] as const;

@@ -122,11 +122,11 @@ export default function ResultPage() {
         : 'VeriLens 도전장';
     const text = result.isDaily
       ? lang === 'en'
-        ? `VeriLens Daily ${result.matchedCount}/${result.total} · ${personaTitle} (${intuitionGrade})\n${grid}\nCan you beat today's 5 AI traps?`
-        : `VeriLens 데일리 ${result.matchedCount}/${result.total} · ${personaTitle} (${intuitionGrade}급)\n${grid}\n오늘 5문제 같이 도전해 보세요!`
+        ? `VeriLens Daily ${result.matchedCount}/${result.total} · ${personaTitle} (${intuitionGrade})\n${grid}\nMore thrilling than a game — can you beat today's 5 AI traps?`
+        : `VeriLens 데일리 ${result.matchedCount}/${result.total} · ${personaTitle} (${intuitionGrade}급)\n${grid}\n게임보다 쫄깃한 AI vs 사람 판별! 오늘 5문제 같이 도전해 보세요!`
       : lang === 'en'
-        ? `Human or AI? I scored ${result.matchedCount}/${result.total} as ${personaTitle} (${intuitionGrade}). Can you beat my eye?`
-        : `AI 가짜일까, 진짜일까? 내 직관은 ${personaTitle} (${intuitionGrade}급 · ${result.matchedCount}/${result.total})! 너도 도전해 봐!`;
+        ? `More thrilling than a game — Human or AI? I scored ${result.matchedCount}/${result.total} as ${personaTitle} (${intuitionGrade})\n${grid}\nCan your eyes beat AI?`
+        : `게임보다 쫄깃한 AI vs 사람 판별! 내 직관은 ${personaTitle} (${intuitionGrade}급 · ${result.matchedCount}/${result.total})\n${grid}\n당신의 눈은 AI를 이길 수 있을까요?`;
     const outcome = await shareLink(title, text, url);
     setToast(
       outcome === 'clipboard'

@@ -68,7 +68,7 @@ export const HOME_HUB_TEXT: Record<
   }
 > = {
   ko: {
-    heroCta: '둘 중 진짜는? 10명의 눈으로 AI 가짜를 가려냅니다',
+    heroCta: '게임보다 쫄깃한 AI vs 사람 판별! 당신의 눈은 속지 않을까요?',
     myPage: '마이페이지',
     verifyTitle: 'AI 판별하기',
     verifySub: '5문항 · Pi 적립',
@@ -84,7 +84,7 @@ export const HOME_HUB_TEXT: Record<
     photoBadge: '실사 맛보기',
     nextPhoto: '다른 사진',
     tryAnother: '한 문제 더',
-    fullGame: '본 게임 하기',
+    fullGame: '5문제 본 게임 도전',
     yesterdayTrap: (p) => `어제 오답 1위 · 오답률 ${p}%`,
     aiSampleTag: '🤖 많은 사람이 속은 AI 함정 예시',
     aiTellLabel: '감별 포인트: ',
@@ -96,7 +96,7 @@ export const HOME_HUB_TEXT: Record<
     yesterdayLose: (ans) => `아쉽네요! 실제 인간 원본은 ${ans}였어요.`,
   },
   en: {
-    heroCta: 'Real or AI? 10 human eyes verify what is real',
+    heroCta: 'More thrilling than a game — can your eyes beat AI?',
     myPage: 'My Page',
     verifyTitle: 'Verify AI',
     verifySub: '5 Qs · Earn Pi',
@@ -112,7 +112,7 @@ export const HOME_HUB_TEXT: Record<
     photoBadge: 'Photo Challenge',
     nextPhoto: 'Next photo',
     tryAnother: 'Try another',
-    fullGame: 'Full Game',
+    fullGame: 'Play 5-Q Challenge',
     yesterdayTrap: (p) => `Yesterday #1 · ${p}% fooled`,
     aiSampleTag: '🤖 AI Trap Sample',
     aiTellLabel: 'AI Tell: ',
