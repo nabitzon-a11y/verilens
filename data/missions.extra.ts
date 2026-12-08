@@ -979,6 +979,42 @@ const IMAGE_SPECS: {
     difficulty: 2,
     tell: 'A는 포크 가운데 날이 휘어 붙어 있고, 유리컵 아래 그림자가 대각선과 수직 두 갈래로 갈라져 빛 방향이 모순됩니다.',
   },
+  {
+    id: 'seed-v34',
+    category: 'object',
+    label: '중고 자전거 브레이크 핸들 직거래',
+    human: 'A',
+    votes: ['A', 'A', 'B', 'A'],
+    difficulty: 2,
+    tell: 'B는 브레이크 케이블이 핸들바 스템 금속 부위 속으로 녹아 들어가고, 기어 변속 표시창 숫자가 해독 불가한 형태로 뭉개져 있습니다.',
+  },
+  {
+    id: 'seed-v35',
+    category: 'typography',
+    label: '지하철역 출구 안내 표지판',
+    human: 'B',
+    votes: ['B', 'B', 'A', 'B'],
+    difficulty: 2,
+    tell: 'A는 안내판 하단 작은 영문 부제 글자가 알 수 없는 기호로 깨져 있고, 천장 패널 격자선이 거치대 근처에서 미세하게 휘어 있습니다.',
+  },
+  {
+    id: 'seed-v36',
+    category: 'typography',
+    label: '중고 스마트폰 직거래 박스와 기기',
+    human: 'A',
+    votes: ['A', 'A', 'B', 'A'],
+    difficulty: 2,
+    tell: 'B는 박스 측면 "256GB" 스펙 스티커의 바코드 선이 물결처럼 뭉개지고 끝 숫자가 번져 있으며, 우측 상단 카메라 렌즈 내부 링이 미세하게 비대칭입니다.',
+  },
+  {
+    id: 'seed-v37',
+    category: 'object',
+    label: '중고 운동화 직거래 사이즈 태그',
+    human: 'B',
+    votes: ['B', 'B', 'A', 'B'],
+    difficulty: 2,
+    tell: 'A는 혀(텅) 안쪽 사이즈 라벨 숫자가 뭉개져 읽을 수 없고, 앞코·중창 바느질(스티치) 선이 물결치듯 고르지 않습니다.',
+  },
 ];
 
 const EXTRA_IMAGE_MISSIONS: Mission[] = IMAGE_SPECS.map((s) => {

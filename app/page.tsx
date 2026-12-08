@@ -633,6 +633,66 @@ const PHOTO_TEASERS = [
       explain: 'In A, the middle fork prongs fuse together and the glass casts a conflicting double shadow. B is real!',
     },
   },
+  {
+    aImg: '/missions/v34-a.jpg',
+    bImg: '/missions/v34-b.jpg',
+    human: 'A' as const,
+    ko: {
+      tag: '자전거 직거래',
+      question: '둘 중 실제 중고 자전거 핸들 사진은 어느 쪽일까요?',
+      explain: 'B는 브레이크 케이블이 금속 스템 속으로 녹아 들어가고 기어 표시창 숫자가 깨져 있습니다. 실제 사진은 A입니다!',
+    },
+    en: {
+      tag: 'Used Bike',
+      question: 'Which secondhand bicycle handlebar photo is REAL?',
+      explain: 'In B, the brake cable fuses into the metal stem and gear indicator digits are garbled. A is real!',
+    },
+  },
+  {
+    aImg: '/missions/v35-a.jpg',
+    bImg: '/missions/v35-b.jpg',
+    human: 'B' as const,
+    ko: {
+      tag: '지하철 안내판',
+      question: '둘 중 실제 지하철 출구 안내판 사진은 어느 쪽일까요?',
+      explain: 'A는 작은 부제 글자가 깨져 있고 천장 격자선이 거치대 근처에서 휘어 있습니다. 실제 사진은 B입니다!',
+    },
+    en: {
+      tag: 'Subway Sign',
+      question: 'Which subway exit direction sign photo is REAL?',
+      explain: 'In A, small subtitle text breaks into pseudo-letters and ceiling seams warp near the bracket. B is real!',
+    },
+  },
+  {
+    aImg: '/missions/v36-a.jpg',
+    bImg: '/missions/v36-b.jpg',
+    human: 'A' as const,
+    ko: {
+      tag: '스마트폰 직거래',
+      question: '둘 중 실제 중고 스마트폰·박스 사진은 어느 쪽일까요?',
+      explain: 'B는 박스 스티커 바코드·숫자가 번져 있고 우측 상단 카메라 링이 미세하게 비대칭입니다. 실제 사진은 A입니다!',
+    },
+    en: {
+      tag: 'Used Smartphone',
+      question: 'Which secondhand smartphone & box photo is REAL?',
+      explain: 'In B, the box sticker barcode/digits smudge and the upper-right camera ring is asymmetrical. A is real!',
+    },
+  },
+  {
+    aImg: '/missions/v37-a.jpg',
+    bImg: '/missions/v37-b.jpg',
+    human: 'B' as const,
+    ko: {
+      tag: '운동화 직거래',
+      question: '둘 중 실제 중고 운동화 사이즈 태그 사진은 어느 쪽일까요?',
+      explain: 'A는 안쪽 사이즈 태그 숫자가 녹아 있고 중창 바느질 선이 물결처럼 고르지 않습니다. 실제 사진은 B입니다!',
+    },
+    en: {
+      tag: 'Sneakers Listing',
+      question: 'Which secondhand sneakers & size tag photo is REAL?',
+      explain: 'In A, the inner size tag digits melt together and midsole stitching waves unevenly. B is real!',
+    },
+  },
 ] as const;
 
 function TeaserQuizCard({
