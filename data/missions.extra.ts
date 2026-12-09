@@ -1015,6 +1015,24 @@ const IMAGE_SPECS: {
     difficulty: 2,
     tell: 'A는 혀(텅) 안쪽 사이즈 라벨 숫자가 뭉개져 읽을 수 없고, 앞코·중창 바느질(스티치) 선이 물결치듯 고르지 않습니다.',
   },
+  {
+    id: 'seed-v38',
+    category: 'typography',
+    label: '식당 벽면 메뉴판',
+    human: 'A',
+    votes: ['A', 'A', 'B', 'A'],
+    difficulty: 2,
+    tell: 'B는 메뉴판 하단 글자·가격("8RÆD", "CΘFF∃E")이 깨진 기호로 바뀌어 있고, 메뉴판 테두리 옆 벽 타일 줄눈이 미세하게 휘어 있습니다.',
+  },
+  {
+    id: 'seed-v39',
+    category: 'object',
+    label: '중고 가죽 크로스백 직거래',
+    human: 'B',
+    votes: ['B', 'A', 'B', 'B'],
+    difficulty: 2,
+    tell: 'A는 덮개(플랩) 가장자리 바느질 간격이 물결처럼 고르지 않고, 금색 잠금장치 테두리가 미세하게 녹아 비대칭입니다.',
+  },
 ];
 
 const EXTRA_IMAGE_MISSIONS: Mission[] = IMAGE_SPECS.map((s) => {

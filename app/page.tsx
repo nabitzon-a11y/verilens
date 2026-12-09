@@ -693,6 +693,36 @@ const PHOTO_TEASERS = [
       explain: 'In A, the inner size tag digits melt together and midsole stitching waves unevenly. B is real!',
     },
   },
+  {
+    aImg: '/missions/v38-a.jpg',
+    bImg: '/missions/v38-b.jpg',
+    human: 'A' as const,
+    ko: {
+      tag: '식당 메뉴판',
+      question: '둘 중 실제 식당 벽면 메뉴판 사진은 어느 쪽일까요?',
+      explain: 'B는 하단 메뉴 글자("8RÆD", "CΘFF∃E")가 깨져 있고 벽 타일 줄눈이 프레임 옆에서 휘어 있습니다. 실제 사진은 A입니다!',
+    },
+    en: {
+      tag: 'Bistro Menu',
+      question: 'Which bistro wall menu photo is REAL?',
+      explain: 'In B, lower menu lines twist into pseudo-letters ("8RÆD", "CΘFF∃E") and wall tile grout bends. A is real!',
+    },
+  },
+  {
+    aImg: '/missions/v39-a.jpg',
+    bImg: '/missions/v39-b.jpg',
+    human: 'B' as const,
+    ko: {
+      tag: '가방 직거래',
+      question: '둘 중 실제 중고 가죽 크로스백 사진은 어느 쪽일까요?',
+      explain: 'A는 덮개 바느질 간격이 물결처럼 고르지 않고 금색 잠금장치 테두리가 미세하게 비대칭입니다. 실제 사진은 B입니다!',
+    },
+    en: {
+      tag: 'Handbag Listing',
+      question: 'Which secondhand leather crossbody bag photo is REAL?',
+      explain: 'In A, flap stitching waves unevenly and the gold clasp rim looks asymmetrical. B is real!',
+    },
+  },
 ] as const;
 
 function TeaserQuizCard({
