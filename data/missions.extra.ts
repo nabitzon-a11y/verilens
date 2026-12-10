@@ -1033,6 +1033,24 @@ const IMAGE_SPECS: {
     difficulty: 2,
     tell: 'A는 덮개(플랩) 가장자리 바느질 간격이 물결처럼 고르지 않고, 금색 잠금장치 테두리가 미세하게 녹아 비대칭입니다.',
   },
+  {
+    id: 'seed-v40',
+    category: 'typography',
+    label: '편의점 냉장 음료 진열대 가격표',
+    human: 'A',
+    votes: ['A', 'A', 'B', 'A'],
+    difficulty: 2,
+    tell: 'B는 가운데 금속 진열대 철제 레일이 휘어 있고, 오렌지 주스 아래 "$1.80" 끝자리 숫자와 "$2.50" 태그 바코드가 번져 있습니다.',
+  },
+  {
+    id: 'seed-v41',
+    category: 'object',
+    label: '중고 무선 이어폰 케이스 직거래',
+    human: 'B',
+    votes: ['B', 'B', 'A', 'B'],
+    difficulty: 2,
+    tell: 'A는 좌우 이어버드 팁·통풍구 모양이 비대칭이고, 뚜껑 안쪽 인증 각인 글자가 번져 있으며 초록색 LED 불빛 위치가 어긋나 있습니다.',
+  },
 ];
 
 const EXTRA_IMAGE_MISSIONS: Mission[] = IMAGE_SPECS.map((s) => {

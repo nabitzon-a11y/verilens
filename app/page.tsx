@@ -723,6 +723,36 @@ const PHOTO_TEASERS = [
       explain: 'In A, flap stitching waves unevenly and the gold clasp rim looks asymmetrical. B is real!',
     },
   },
+  {
+    aImg: '/missions/v40-a.jpg',
+    bImg: '/missions/v40-b.jpg',
+    human: 'A' as const,
+    ko: {
+      tag: '매장 가격표',
+      question: '둘 중 실제 편의점 음료 진열대 사진은 어느 쪽일까요?',
+      explain: 'B는 가운데 철제 레일이 휘어 있고 가격표 끝자리 숫자·바코드가 번져 있습니다. 실제 사진은 A입니다!',
+    },
+    en: {
+      tag: 'Store Shelf',
+      question: 'Which convenience store beverage shelf photo is REAL?',
+      explain: 'In B, the center wire shelf rail warps and price tag digits/barcode smudge. A is real!',
+    },
+  },
+  {
+    aImg: '/missions/v41-a.jpg',
+    bImg: '/missions/v41-b.jpg',
+    human: 'B' as const,
+    ko: {
+      tag: '이어폰 직거래',
+      question: '둘 중 실제 중고 무선 이어폰 케이스 사진은 어느 쪽일까요?',
+      explain: 'A는 좌우 이어버드 모양이 비대칭이고 뚜껑 안쪽 각인이 번져 있으며 LED 위치가 어긋나 있습니다. 실제 사진은 B입니다!',
+    },
+    en: {
+      tag: 'Earbuds Listing',
+      question: 'Which secondhand wireless earbuds case photo is REAL?',
+      explain: 'In A, earbuds are asymmetrical, inner-lid text smudges, and the LED is off-center. B is real!',
+    },
+  },
 ] as const;
 
 function TeaserQuizCard({
