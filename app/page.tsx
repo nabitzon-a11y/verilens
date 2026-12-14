@@ -753,6 +753,186 @@ const PHOTO_TEASERS = [
       explain: 'In A, earbuds are asymmetrical, inner-lid text smudges, and the LED is off-center. B is real!',
     },
   },
+  {
+    aImg: '/missions/v42-a.jpg',
+    bImg: '/missions/v42-b.jpg',
+    human: 'A' as const,
+    ko: {
+      tag: '캠핑장비 직거래',
+      question: '둘 중 실제 중고 캠핑 랜턴 사진은 어느 쪽일까요?',
+      explain: 'B는 왼쪽 금속 보호 와이어가 휘어 있고 다이얼 눈금과 바닥 데크 틈새가 미세하게 휘어 있습니다. 실제 사진은 A입니다!',
+    },
+    en: {
+      tag: 'Camping Gear',
+      question: 'Which secondhand camping lantern photo is REAL?',
+      explain: 'In B, the left wire guard bends unevenly and dimmer ticks/deck seams warp near the base. A is real!',
+    },
+  },
+  {
+    aImg: '/missions/v43-a.jpg',
+    bImg: '/missions/v43-b.jpg',
+    human: 'B' as const,
+    ko: {
+      tag: '처방약 라벨',
+      question: '둘 중 실제 약국 처방약 병 사진은 어느 쪽일까요?',
+      explain: 'A는 라벨이 "T4BLET DA1LY"로 깨지고 바코드와 흰색 뚜껑 홈이 뭉개져 있습니다. 실제 사진은 B입니다!',
+    },
+    en: {
+      tag: 'Pharmacy Label',
+      question: 'Which prescription bottle photo is REAL?',
+      explain: 'In A, label print reads garbled "T4BLET DA1LY" and barcode/cap ridges look melted. B is real!',
+    },
+  },
+  {
+    aImg: '/missions/v44-a.jpg',
+    bImg: '/missions/v44-b.jpg',
+    human: 'A' as const,
+    ko: {
+      tag: '결제 영수증',
+      question: '둘 중 실제 카페 카드 결제 영수증 사진은 어느 쪽일까요?',
+      explain: 'B는 "V1SA" 등 작은 글자가 깨지고 TAX 줄 정렬과 펜 클립이 미세하게 휘어 있습니다. 실제 사진은 A입니다!',
+    },
+    en: {
+      tag: 'Payment Receipt',
+      question: 'Which cafe card receipt photo is REAL?',
+      explain: 'In B, small print ("V1SA") is malformed and the TAX line and pen clip warp subtly. A is real!',
+    },
+  },
+  {
+    aImg: '/missions/v45-a.jpg',
+    bImg: '/missions/v45-b.jpg',
+    human: 'B' as const,
+    ko: {
+      tag: '키보드 직거래',
+      question: '둘 중 실제 중고 기계식 키보드 사진은 어느 쪽일까요?',
+      explain: 'A는 오른쪽 아래 방향키·특수기호 각인이 뭉개져 있고 USB-C 케이블 선이 부자연스럽게 꺾여 있습니다. 실제 사진은 B입니다!',
+    },
+    en: {
+      tag: 'Keyboard Listing',
+      question: 'Which secondhand mechanical keyboard photo is REAL?',
+      explain: 'In A, arrow sub-legends and punctuation keys are garbled and the USB-C cable wanders oddly. B is real!',
+    },
+  },
+  {
+    aImg: '/missions/v46-a.jpg',
+    bImg: '/missions/v46-b.jpg',
+    human: 'A' as const,
+    ko: {
+      tag: '공구 직거래',
+      question: '둘 중 실제 중고 전동드릴 사진은 어느 쪽일까요?',
+      explain: 'B는 "18V" 배터리 스티커 글자가 번져 있고 뒷부분 통풍구·척 링 홈이 비대칭으로 휘어 있습니다. 실제 사진은 A입니다!',
+    },
+    en: {
+      tag: 'Power Tool',
+      question: 'Which secondhand cordless drill photo is REAL?',
+      explain: 'In B, the "18V" battery sticker smudges and cooling vents/chuck grooves warp unevenly. A is real!',
+    },
+  },
+  {
+    aImg: '/missions/v47-a.jpg',
+    bImg: '/missions/v47-b.jpg',
+    human: 'B' as const,
+    ko: {
+      tag: '주차장 안내판',
+      question: '둘 중 실제 주차장 요금 정산기 사진은 어느 쪽일까요?',
+      explain: 'A는 "MAX $24.OO"·"CREOIT OR DEBTT" 철자가 깨져 있고 정산기 금속 테두리가 휘어 있습니다. 실제 사진은 B입니다!',
+    },
+    en: {
+      tag: 'Parking Kiosk',
+      question: 'Which parking garage payment kiosk photo is REAL?',
+      explain: 'In A, text reads "MAX $24.OO" / "CREOIT OR DEBTT" and metal kiosk seams bend. B is real!',
+    },
+  },
+  {
+    aImg: '/missions/v48-a.jpg',
+    bImg: '/missions/v48-b.jpg',
+    human: 'A' as const,
+    ko: {
+      tag: '가전 직거래',
+      question: '둘 중 실제 중고 에스프레소 머신 사진은 어느 쪽일까요?',
+      explain: 'B는 원형 압력계 눈금이 번져 있고 물받이 슬롯 격자선이 모서리에서 휘어 있습니다. 실제 사진은 A입니다!',
+    },
+    en: {
+      tag: 'Espresso Machine',
+      question: 'Which secondhand espresso machine photo is REAL?',
+      explain: 'In B, pressure gauge ticks smudge and drip tray grate slots warp near the corner. A is real!',
+    },
+  },
+  {
+    aImg: '/missions/v49-a.jpg',
+    bImg: '/missions/v49-b.jpg',
+    human: 'B' as const,
+    ko: {
+      tag: '건물 안내판',
+      question: '둘 중 실제 건물 로비 층별 안내판 사진은 어느 쪽일까요?',
+      explain: 'A는 "3F DESIGN STUOIO"·"2P DENTAL" 글자가 깨져 있고 가로 알루미늄 막대가 휘어 있습니다. 실제 사진은 B입니다!',
+    },
+    en: {
+      tag: 'Building Sign',
+      question: 'Which lobby directory board photo is REAL?',
+      explain: 'In A, directory text reads "3F DESIGN STUOIO" / "2P DENTAL" and a divider bar bends. B is real!',
+    },
+  },
+  {
+    aImg: '/missions/v50-a.jpg',
+    bImg: '/missions/v50-b.jpg',
+    human: 'A' as const,
+    ko: {
+      tag: '의류 케어라벨',
+      question: '둘 중 실제 의류 세탁 케어라벨 사진은 어느 쪽일까요?',
+      explain: 'B는 "100% COTTOH"·"WASH COLO"처럼 글자가 깨져 있고 세탁 기호·봉제선이 고르지 않습니다. 실제 사진은 A입니다!',
+    },
+    en: {
+      tag: 'Care Label',
+      question: 'Which clothing care tag photo is REAL?',
+      explain: 'In B, label print reads "100% COTTOH" / "WASH COLO" and laundry icons/stitching warp. A is real!',
+    },
+  },
+  {
+    aImg: '/missions/v51-a.jpg',
+    bImg: '/missions/v51-b.jpg',
+    human: 'B' as const,
+    ko: {
+      tag: '카메라 직거래',
+      question: '둘 중 실제 중고 미러리스 카메라 사진은 어느 쪽일까요?',
+      explain: 'A는 렌즈 각인이 "50mm 1:1.g"처럼 뭉개져 있고 모드 다이얼·초점 링 요철이 녹아 있습니다. 실제 사진은 B입니다!',
+    },
+    en: {
+      tag: 'Camera Listing',
+      question: 'Which secondhand mirrorless camera photo is REAL?',
+      explain: 'In A, lens text reads "50mm 1:1.g" and focus knurling/mode dial notches look melted. B is real!',
+    },
+  },
+  {
+    aImg: '/missions/v52-a.jpg',
+    bImg: '/missions/v52-b.jpg',
+    human: 'A' as const,
+    ko: {
+      tag: '탑승권 티켓',
+      question: '둘 중 실제 종이 탑승권 티켓 사진은 어느 쪽일까요?',
+      explain: 'B는 "G4TE"·"ECONONY" 오탈자가 있고 QR코드·바코드·절취선이 미세하게 휘어 번져 있습니다. 실제 사진은 A입니다!',
+    },
+    en: {
+      tag: 'Boarding Pass',
+      question: 'Which paper boarding pass photo is REAL?',
+      explain: 'In B, print reads "G4TE" / "ECONONY" and QR/barcode/tear line warp and smudge. A is real!',
+    },
+  },
+  {
+    aImg: '/missions/v53-a.jpg',
+    bImg: '/missions/v53-b.jpg',
+    human: 'B' as const,
+    ko: {
+      tag: '선글라스 직거래',
+      question: '둘 중 실제 중고 선글라스와 케이스 사진은 어느 쪽일까요?',
+      explain: 'A는 안경다리 안쪽 치수 숫자가 번져 있고 좌우 안경다리 두께와 경첩 리벳이 비대칭입니다. 실제 사진은 B입니다!',
+    },
+    en: {
+      tag: 'Sunglasses',
+      question: 'Which secondhand sunglasses photo is REAL?',
+      explain: 'In A, inner-arm numbers smudge and left/right temple arms and hinge rivets are asymmetrical. B is real!',
+    },
+  },
 ] as const;
 
 function TeaserQuizCard({
