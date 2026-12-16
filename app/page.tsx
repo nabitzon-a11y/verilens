@@ -933,6 +933,126 @@ const PHOTO_TEASERS = [
       explain: 'In A, inner-arm numbers smudge and left/right temple arms and hinge rivets are asymmetrical. B is real!',
     },
   },
+  {
+    aImg: '/missions/v54-a.jpg',
+    bImg: '/missions/v54-b.jpg',
+    human: 'A' as const,
+    ko: {
+      tag: '마트 가격표',
+      question: '둘 중 실제 마트 딸기 팩 가격표 사진은 어느 쪽일까요?',
+      explain: 'B는 "STRAWBERR1ES"·"PACKEO"처럼 글자가 깨져 있고 바코드 세로줄이 휘어 번져 있습니다. 실제 사진은 A입니다!',
+    },
+    en: {
+      tag: 'Grocery Label',
+      question: 'Which supermarket strawberry price label photo is REAL?',
+      explain: 'In B, sticker text reads "STRAWBERR1ES" / "PACKEO" and barcode lines warp/smudge. A is real!',
+    },
+  },
+  {
+    aImg: '/missions/v55-a.jpg',
+    bImg: '/missions/v55-b.jpg',
+    human: 'B' as const,
+    ko: {
+      tag: '스피커 직거래',
+      question: '둘 중 실제 중고 블루투스 스피커 사진은 어느 쪽일까요?',
+      explain: 'A는 오른쪽 끝 패브릭 메쉬 직조가 찌그러져 있고 버튼 양각이 미세하게 비대칭입니다. 실제 사진은 B입니다!',
+    },
+    en: {
+      tag: 'Speaker Listing',
+      question: 'Which secondhand Bluetooth speaker photo is REAL?',
+      explain: 'In A, the woven fabric grille pinches near the right cap and control buttons are asymmetrical. B is real!',
+    },
+  },
+  {
+    aImg: '/missions/v56-a.jpg',
+    bImg: '/missions/v56-b.jpg',
+    human: 'A' as const,
+    ko: {
+      tag: '무인택배함',
+      question: '둘 중 실제 아파트 무인택배함 키오스크 사진은 어느 쪽일까요?',
+      explain: 'B는 화면 문구가 "P1CK UP"·"COOE"로 깨져 있고 오른쪽 사물함 문 틈새가 휘어 있습니다. 실제 사진은 A입니다!',
+    },
+    en: {
+      tag: 'Parcel Locker',
+      question: 'Which apartment parcel locker kiosk photo is REAL?',
+      explain: 'In B, screen text reads "P1CK UP" / "COOE" and right-column locker seams bend. A is real!',
+    },
+  },
+  {
+    aImg: '/missions/v57-a.jpg',
+    bImg: '/missions/v57-b.jpg',
+    human: 'B' as const,
+    ko: {
+      tag: '빛·그림자 판별',
+      question: '둘 중 실제 노을 공원 벤치 사진은 어느 쪽일까요?',
+      explain: 'A는 커피컵과 책의 그림자 방향이 서로 다르고 벤치 나무 틈새가 아래로 휘어 있습니다. 실제 사진은 B입니다!',
+    },
+    en: {
+      tag: 'Lighting Check',
+      question: 'Which sunset park bench photo is REAL?',
+      explain: 'In A, coffee cup and book shadows point in conflicting directions and the bench slat seam bends. B is real!',
+    },
+  },
+  {
+    aImg: '/missions/v58-a.jpg',
+    bImg: '/missions/v58-b.jpg',
+    human: 'A' as const,
+    ko: {
+      tag: '빨래방 패널',
+      question: '둘 중 실제 코인 빨래방 세탁기 패널 사진은 어느 쪽일까요?',
+      explain: 'B는 "HE4VY DUTY"·"35 M1N"·"INSFRT" 오탈자가 있고 패널 가로 틈새가 휘어 있습니다. 실제 사진은 A입니다!',
+    },
+    en: {
+      tag: 'Laundromat',
+      question: 'Which laundromat washer panel photo is REAL?',
+      explain: 'In B, labels read "HE4VY DUTY" / "35 M1N" / "INSFRT" and horizontal seams bend. A is real!',
+    },
+  },
+  {
+    aImg: '/missions/v59-a.jpg',
+    bImg: '/missions/v59-b.jpg',
+    human: 'B' as const,
+    ko: {
+      tag: '가전 직거래',
+      question: '둘 중 실제 중고 스테인리스 전기포트 사진은 어느 쪽일까요?',
+      explain: 'A는 수위 창 눈금·숫자가 번지고 뚜껑 틈새와 손잡이 연결부가 비대칭입니다. 실제 사진은 B입니다!',
+    },
+    en: {
+      tag: 'Electric Kettle',
+      question: 'Which secondhand electric kettle photo is REAL?',
+      explain: 'In A, water-level gauge digits smudge and the lid seam/handle mount look asymmetrical. B is real!',
+    },
+  },
+  {
+    aImg: '/missions/v60-a.jpg',
+    bImg: '/missions/v60-b.jpg',
+    human: 'A' as const,
+    ko: {
+      tag: '버스 시간표',
+      question: '둘 중 실제 버스 정류장 노선 시간표 사진은 어느 쪽일까요?',
+      explain: 'B는 "WEEKOAY"·"07:4S" 오탈자가 있고 오른쪽 세로 프레임 막대가 안쪽으로 휘어 있습니다. 실제 사진은 A입니다!',
+    },
+    en: {
+      tag: 'Bus Timetable',
+      question: 'Which bus stop timetable photo is REAL?',
+      explain: 'In B, text reads "WEEKOAY" / "07:4S" and the right vertical frame bar bends inward. A is real!',
+    },
+  },
+  {
+    aImg: '/missions/v61-a.jpg',
+    bImg: '/missions/v61-b.jpg',
+    human: 'B' as const,
+    ko: {
+      tag: '손가락·인증샷',
+      question: '둘 중 실제 스마트폰을 든 손 사진은 어느 쪽일까요?',
+      explain: 'A는 엄지손가락 마디가 비정상적으로 길고 손가락 구부러짐과 우측 상단 모서리가 어색합니다. 실제 사진은 B입니다!',
+    },
+    en: {
+      tag: 'Hand Snapshot',
+      question: 'Which hand holding a smartphone photo is REAL?',
+      explain: 'In A, the thumb joint looks overly elongated with awkward finger curling and a warped bezel corner. B is real!',
+    },
+  },
 ] as const;
 
 function TeaserQuizCard({
