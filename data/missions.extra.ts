@@ -1231,6 +1231,42 @@ const IMAGE_SPECS: {
     difficulty: 2,
     tell: 'A는 왼쪽 모서리를 잡은 엄지손가락 마디가 비정상적으로 길어 보이고 오른쪽 손가락 구부러짐이 어색하며, 스마트폰 우측 상단 베젤 모서리가 미세하게 휘어 있습니다.',
   },
+  {
+    id: 'seed-v62',
+    category: 'typography',
+    label: '제품 박스 시리얼 번호 스티커',
+    human: 'A',
+    votes: ['A', 'A', 'B', 'A'],
+    difficulty: 2,
+    tell: 'B는 스티커 글자가 "M0DEL: PR0-240"·"SER1AL: SN94B21O"·"VIETNAN"처럼 깨져 있고, 아래 바코드 세로줄이 물결처럼 휘어 번져 있습니다.',
+  },
+  {
+    id: 'seed-v63',
+    category: 'object',
+    label: '중고 27인치 컴퓨터 모니터 직거래',
+    human: 'B',
+    votes: ['B', 'A', 'B', 'B'],
+    difficulty: 3,
+    tell: 'A는 하단 베젤 가운데 전원 LED 부근 테두리가 아래로 미세하게 휘어 처져 있습니다.',
+  },
+  {
+    id: 'seed-v64',
+    category: 'typography',
+    label: '엘리베이터 안전검사 합격증',
+    human: 'A',
+    votes: ['A', 'A', 'B', 'A'],
+    difficulty: 2,
+    tell: 'B는 안내문 글자가 "CAPAC1TY: 15 PERS0NS"·"VALIO THRU"처럼 깨져 있고, 액자 하단 가로 금속 프레임이 미세하게 휘어 있습니다.',
+  },
+  {
+    id: 'seed-v65',
+    category: 'object',
+    label: '중고 접이식 캠핑 의자 직거래',
+    human: 'B',
+    votes: ['B', 'B', 'A', 'B'],
+    difficulty: 2,
+    tell: 'A는 앞쪽 X자 알루미늄 교차 다리 관절 부위 파이프가 어색하게 휘어 합쳐져 있고, 팔걸이 메쉬 컵홀더 테두리가 찌그러져 있습니다.',
+  },
 ];
 
 const EXTRA_IMAGE_MISSIONS: Mission[] = IMAGE_SPECS.map((s) => {

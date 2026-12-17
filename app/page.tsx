@@ -1053,6 +1053,66 @@ const PHOTO_TEASERS = [
       explain: 'In A, the thumb joint looks overly elongated with awkward finger curling and a warped bezel corner. B is real!',
     },
   },
+  {
+    aImg: '/missions/v62-a.jpg',
+    bImg: '/missions/v62-b.jpg',
+    human: 'A' as const,
+    ko: {
+      tag: '시리얼 스티커',
+      question: '둘 중 실제 제품 박스 시리얼 스티커 사진은 어느 쪽일까요?',
+      explain: 'B는 "M0DEL"·"SER1AL"·"VIETNAN"처럼 글자가 깨져 있고 바코드 세로줄이 휘어 번져 있습니다. 실제 사진은 A입니다!',
+    },
+    en: {
+      tag: 'Serial Sticker',
+      question: 'Which product box serial sticker photo is REAL?',
+      explain: 'In B, text reads "M0DEL" / "SER1AL" / "VIETNAN" and barcode lines warp/smudge. A is real!',
+    },
+  },
+  {
+    aImg: '/missions/v63-a.jpg',
+    bImg: '/missions/v63-b.jpg',
+    human: 'B' as const,
+    ko: {
+      tag: '모니터 직거래',
+      question: '둘 중 실제 중고 27인치 컴퓨터 모니터 사진은 어느 쪽일까요?',
+      explain: 'A는 하단 베젤 가운데 전원 LED 부근 테두리가 아래로 미세하게 휘어 처져 있습니다. 실제 사진은 B입니다!',
+    },
+    en: {
+      tag: 'Used Monitor',
+      question: 'Which secondhand 27-inch monitor photo is REAL?',
+      explain: 'In A, the bottom monitor bezel subtly warps downward near the center power LED. B is real!',
+    },
+  },
+  {
+    aImg: '/missions/v64-a.jpg',
+    bImg: '/missions/v64-b.jpg',
+    human: 'A' as const,
+    ko: {
+      tag: '엘리베이터 안내',
+      question: '둘 중 실제 엘리베이터 안전검사 합격증 사진은 어느 쪽일까요?',
+      explain: 'B는 "CAPAC1TY"·"VALIO THRU" 오탈자가 있고 액자 하단 가로 금속 프레임이 휘어 있습니다. 실제 사진은 A입니다!',
+    },
+    en: {
+      tag: 'Elevator Sign',
+      question: 'Which elevator inspection certificate photo is REAL?',
+      explain: 'In B, print reads "CAPAC1TY" / "VALIO THRU" and the bottom metal frame bar bends. A is real!',
+    },
+  },
+  {
+    aImg: '/missions/v65-a.jpg',
+    bImg: '/missions/v65-b.jpg',
+    human: 'B' as const,
+    ko: {
+      tag: '캠핑의자 직거래',
+      question: '둘 중 실제 중고 접이식 캠핑 의자 사진은 어느 쪽일까요?',
+      explain: 'A는 X자 알루미늄 교차 다리 관절이 휘어 합쳐지고 컵홀더 테두리가 찌그러져 있습니다. 실제 사진은 B입니다!',
+    },
+    en: {
+      tag: 'Camping Chair',
+      question: 'Which secondhand folding camping chair photo is REAL?',
+      explain: 'In A, the X-frame tube curves awkwardly at the pivot joint and the cup-holder rim pinches. B is real!',
+    },
+  },
 ] as const;
 
 function TeaserQuizCard({
