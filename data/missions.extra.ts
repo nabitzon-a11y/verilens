@@ -1267,6 +1267,42 @@ const IMAGE_SPECS: {
     difficulty: 2,
     tell: 'A는 앞쪽 X자 알루미늄 교차 다리 관절 부위 파이프가 어색하게 휘어 합쳐져 있고, 팔걸이 메쉬 컵홀더 테두리가 찌그러져 있습니다.',
   },
+  {
+    id: 'seed-v66',
+    category: 'typography',
+    label: '주유소 주유기 디지털 요금 표시창',
+    human: 'A',
+    votes: ['A', 'A', 'B', 'A'],
+    difficulty: 2,
+    tell: 'B는 인쇄 라벨이 "GALL0NS"·"PRICE/G4L"처럼 깨져 있고, 7세그먼트 디지털 숫자와 하단 스테인리스 베젤 가로 틈새가 미세하게 휘어 있습니다.',
+  },
+  {
+    id: 'seed-v67',
+    category: 'object',
+    label: '중고 65W GaN USB-C 충전기 직거래',
+    human: 'B',
+    votes: ['B', 'A', 'B', 'B'],
+    difficulty: 2,
+    tell: 'A는 본체 표기가 "65W GaM"처럼 깨져 있고, USB-C 포트 구멍 테두리가 비대칭으로 찌그러져 있으며 앞쪽 AC 플러그 단자가 미세하게 휘어 있습니다.',
+  },
+  {
+    id: 'seed-v68',
+    category: 'typography',
+    label: '아파트 로비 우편함 동·호수 명패',
+    human: 'A',
+    votes: ['A', 'A', 'B', 'A'],
+    difficulty: 2,
+    tell: 'B는 왼쪽 아래 호수 명패 숫자가 뭉개져 있고, 왼쪽 우편함 문 사이 가로 경계선과 열쇠구멍 모양이 미세하게 휘어 비대칭입니다.',
+  },
+  {
+    id: 'seed-v69',
+    category: 'object',
+    label: '중고 관절 스탠드 조명 직거래',
+    human: 'B',
+    votes: ['B', 'B', 'A', 'B'],
+    difficulty: 2,
+    tell: 'A는 스탠드 팔꿈치 금속 관절이 녹은 듯 비대칭이고, 뒤쪽 나무 책상 다리와 파란색 노트 모서리가 안쪽으로 미세하게 휘어 있습니다.',
+  },
 ];
 
 const EXTRA_IMAGE_MISSIONS: Mission[] = IMAGE_SPECS.map((s) => {

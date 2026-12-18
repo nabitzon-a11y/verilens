@@ -1113,6 +1113,66 @@ const PHOTO_TEASERS = [
       explain: 'In A, the X-frame tube curves awkwardly at the pivot joint and the cup-holder rim pinches. B is real!',
     },
   },
+  {
+    aImg: '/missions/v66-a.jpg',
+    bImg: '/missions/v66-b.jpg',
+    human: 'A' as const,
+    ko: {
+      tag: '주유기 표시창',
+      question: '둘 중 실제 주유소 주유기 가격 표시창 사진은 어느 쪽일까요?',
+      explain: 'B는 "GALL0NS"·"PRICE/G4L" 오탈자가 있고 하단 스테인리스 베젤 가로 틈새가 휘어 있습니다. 실제 사진은 A입니다!',
+    },
+    en: {
+      tag: 'Gas Pump',
+      question: 'Which gas pump digital display photo is REAL?',
+      explain: 'In B, labels read "GALL0NS" / "PRICE/G4L" and the bottom horizontal bezel seam bends. A is real!',
+    },
+  },
+  {
+    aImg: '/missions/v67-a.jpg',
+    bImg: '/missions/v67-b.jpg',
+    human: 'B' as const,
+    ko: {
+      tag: '충전기 직거래',
+      question: '둘 중 실제 중고 65W GaN 충전기 사진은 어느 쪽일까요?',
+      explain: 'A는 "65W GaM" 오탈자가 있고 USB-C 포트 구멍과 앞쪽 AC 플러그 단자가 비대칭으로 휘어 있습니다. 실제 사진은 B입니다!',
+    },
+    en: {
+      tag: 'USB-C Charger',
+      question: 'Which secondhand 65W GaN charger photo is REAL?',
+      explain: 'In A, text reads "65W GaM" and USB-C port slots/AC prong look warped and asymmetrical. B is real!',
+    },
+  },
+  {
+    aImg: '/missions/v68-a.jpg',
+    bImg: '/missions/v68-b.jpg',
+    human: 'A' as const,
+    ko: {
+      tag: '우편함 명패',
+      question: '둘 중 실제 아파트 로비 우편함 사진은 어느 쪽일까요?',
+      explain: 'B는 왼쪽 문 사이 가로 경계선이 휘어 있고 아래쪽 호수 명패와 열쇠구멍이 뭉개져 있습니다. 실제 사진은 A입니다!',
+    },
+    en: {
+      tag: 'Mailbox Grid',
+      question: 'Which apartment mailbox cluster photo is REAL?',
+      explain: 'In B, the horizontal grid seam between the left doors bends and the bottom-left plate/keyhole distort. A is real!',
+    },
+  },
+  {
+    aImg: '/missions/v69-a.jpg',
+    bImg: '/missions/v69-b.jpg',
+    human: 'B' as const,
+    ko: {
+      tag: '스탠드 직거래',
+      question: '둘 중 실제 중고 관절 스탠드 조명 사진은 어느 쪽일까요?',
+      explain: 'A는 스탠드 팔꿈치 관절이 녹은 듯 비대칭이고 뒤쪽 책상 다리와 노트 모서리가 휘어 있습니다. 실제 사진은 B입니다!',
+    },
+    en: {
+      tag: 'Desk Lamp',
+      question: 'Which secondhand swing-arm desk lamp photo is REAL?',
+      explain: 'In A, the arm elbow hinge looks asymmetrical/melted and the desk leg/notebook edge bend. B is real!',
+    },
+  },
 ] as const;
 
 function TeaserQuizCard({
