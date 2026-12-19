@@ -1303,6 +1303,42 @@ const IMAGE_SPECS: {
     difficulty: 2,
     tell: 'A는 스탠드 팔꿈치 금속 관절이 녹은 듯 비대칭이고, 뒤쪽 나무 책상 다리와 파란색 노트 모서리가 안쪽으로 미세하게 휘어 있습니다.',
   },
+  {
+    id: 'seed-v70',
+    category: 'typography',
+    label: '마트 셀프 계산대 키오스크 화면',
+    human: 'A',
+    votes: ['A', 'A', 'B', 'A'],
+    difficulty: 2,
+    tell: 'B는 화면 상단 문구가 "SC4N ITEM"처럼 깨져 있고, 아래쪽 스테인리스 스캐너 테두리 왼쪽·앞쪽 경계선이 미세하게 휘어 있습니다.',
+  },
+  {
+    id: 'seed-v71',
+    category: 'object',
+    label: '중고 디지털 에어프라이어 직거래',
+    human: 'B',
+    votes: ['B', 'A', 'B', 'B'],
+    difficulty: 2,
+    tell: 'A는 터치 LED 숫자와 프리셋 아이콘이 뭉개져 비대칭이고, 하단 바스켓 서랍 가로 틈새와 손잡이 테두리가 미세하게 휘어 있습니다.',
+  },
+  {
+    id: 'seed-v72',
+    category: 'typography',
+    label: '출입문 디지털 비밀번호 키패드',
+    human: 'A',
+    votes: ['A', 'A', 'B', 'A'],
+    difficulty: 2,
+    tell: 'B는 안내 스티커가 "ENTER P1N"·"OPEN 24 H0URS"로 깨져 있고, 숫자 5·8·9 버튼 각인과 오른쪽 금속 테두리 선이 미세하게 휘어 있습니다.',
+  },
+  {
+    id: 'seed-v73',
+    category: 'object',
+    label: '중고 무선 스틱 청소기 직거래',
+    human: 'B',
+    votes: ['B', 'B', 'A', 'B'],
+    difficulty: 2,
+    tell: 'A는 투명 먼지통 내부 사이클론·잠금 걸쇠가 녹은 듯 휘어 있고, 청소기 헤드 옆 마룻바닥 틈새 직선이 한쪽에서 휘어 있습니다.',
+  },
 ];
 
 const EXTRA_IMAGE_MISSIONS: Mission[] = IMAGE_SPECS.map((s) => {

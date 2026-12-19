@@ -1173,6 +1173,66 @@ const PHOTO_TEASERS = [
       explain: 'In A, the arm elbow hinge looks asymmetrical/melted and the desk leg/notebook edge bend. B is real!',
     },
   },
+  {
+    aImg: '/missions/v70-a.jpg',
+    bImg: '/missions/v70-b.jpg',
+    human: 'A' as const,
+    ko: {
+      tag: '셀프 계산대',
+      question: '둘 중 실제 마트 셀프 계산대 키오스크 사진은 어느 쪽일까요?',
+      explain: 'B는 화면 문구가 "SC4N ITEM"으로 깨져 있고 스캐너 금속 테두리가 미세하게 휘어 있습니다. 실제 사진은 A입니다!',
+    },
+    en: {
+      tag: 'Self-Checkout',
+      question: 'Which grocery self-checkout kiosk photo is REAL?',
+      explain: 'In B, header text reads "SC4N ITEM" and the steel scanner bezel seams bend subtly. A is real!',
+    },
+  },
+  {
+    aImg: '/missions/v71-a.jpg',
+    bImg: '/missions/v71-b.jpg',
+    human: 'B' as const,
+    ko: {
+      tag: '에어프라이어',
+      question: '둘 중 실제 중고 디지털 에어프라이어 사진은 어느 쪽일까요?',
+      explain: 'A는 LED 숫자와 프리셋 아이콘이 뭉개지고 바스켓 서랍 틈새·손잡이가 미세하게 휘어 있습니다. 실제 사진은 B입니다!',
+    },
+    en: {
+      tag: 'Air Fryer',
+      question: 'Which secondhand digital air fryer photo is REAL?',
+      explain: 'In A, LED digits/preset icons smudge and the basket drawer seam & handle warp slightly. B is real!',
+    },
+  },
+  {
+    aImg: '/missions/v72-a.jpg',
+    bImg: '/missions/v72-b.jpg',
+    human: 'A' as const,
+    ko: {
+      tag: '출입문 키패드',
+      question: '둘 중 실제 출입문 디지털 키패드 사진은 어느 쪽일까요?',
+      explain: 'B는 스티커가 "ENTER P1N"·"H0URS"로 깨지고 5·8·9 버튼 각인과 금속 테두리가 휘어 있습니다. 실제 사진은 A입니다!',
+    },
+    en: {
+      tag: 'Entry Keypad',
+      question: 'Which building entry PIN keypad photo is REAL?',
+      explain: 'In B, text reads "ENTER P1N" / "H0URS", keys 5/8/9 smudge, and the right steel edge bends. A is real!',
+    },
+  },
+  {
+    aImg: '/missions/v73-a.jpg',
+    bImg: '/missions/v73-b.jpg',
+    human: 'B' as const,
+    ko: {
+      tag: '청소기 직거래',
+      question: '둘 중 실제 중고 무선 스틱 청소기 사진은 어느 쪽일까요?',
+      explain: 'A는 투명 먼지통 내부 사이클론·걸쇠가 휘어 녹았고 옆 마룻바닥 틈새 선이 휘어 있습니다. 실제 사진은 B입니다!',
+    },
+    en: {
+      tag: 'Cordless Vacuum',
+      question: 'Which secondhand cordless stick vacuum photo is REAL?',
+      explain: 'In A, the internal dustbin cyclone/latch warps and a wood floorboard seam curves. B is real!',
+    },
+  },
 ] as const;
 
 function TeaserQuizCard({
