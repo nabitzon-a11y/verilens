@@ -1339,6 +1339,42 @@ const IMAGE_SPECS: {
     difficulty: 2,
     tell: 'A는 투명 먼지통 내부 사이클론·잠금 걸쇠가 녹은 듯 휘어 있고, 청소기 헤드 옆 마룻바닥 틈새 직선이 한쪽에서 휘어 있습니다.',
   },
+  {
+    id: 'seed-v74',
+    category: 'typography',
+    label: '가정용 디지털 혈압계 LCD 화면',
+    human: 'A',
+    votes: ['A', 'A', 'B', 'A'],
+    difficulty: 2,
+    tell: 'B는 버튼 각인이 "ST4RT/STOP"처럼 깨져 있고, 혈압 수치 화면 오른쪽·아래쪽 LCD 베젤 테두리 선이 미세하게 휘어 있습니다.',
+  },
+  {
+    id: 'seed-v75',
+    category: 'object',
+    label: '중고 태블릿 PC·펜슬 직거래',
+    human: 'B',
+    votes: ['B', 'A', 'B', 'B'],
+    difficulty: 3,
+    tell: 'A는 알루미늄 태블릿 긴 모서리와 흰색 스타일러스 펜 축이 미세하게 휘어 있고, 전면 카메라·홈 버튼 베젤 정렬이 어긋나 있습니다.',
+  },
+  {
+    id: 'seed-v76',
+    category: 'typography',
+    label: '차량 대시보드 종이 주차권 티켓',
+    human: 'A',
+    votes: ['A', 'A', 'B', 'A'],
+    difficulty: 2,
+    tell: 'B는 티켓 문구가 "ENTPY: 14:20"·"G4TE 2"로 깨져 있고, 세로 바코드 줄무늬와 하단 숫자·종이 테두리가 물결처럼 번져 있습니다.',
+  },
+  {
+    id: 'seed-v77',
+    category: 'object',
+    label: '중고 스테인리스 보온병 직거래',
+    human: 'B',
+    votes: ['B', 'B', 'A', 'B'],
+    difficulty: 2,
+    tell: 'A는 병 입구 금속 나사산(스크류)이 녹은 듯 비대칭으로 휘어 있고, 하단 "500ml" 각인 글자가 뭉개져 번져 있습니다.',
+  },
 ];
 
 const EXTRA_IMAGE_MISSIONS: Mission[] = IMAGE_SPECS.map((s) => {

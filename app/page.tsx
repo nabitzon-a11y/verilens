@@ -1233,6 +1233,66 @@ const PHOTO_TEASERS = [
       explain: 'In A, the internal dustbin cyclone/latch warps and a wood floorboard seam curves. B is real!',
     },
   },
+  {
+    aImg: '/missions/v74-a.jpg',
+    bImg: '/missions/v74-b.jpg',
+    human: 'A' as const,
+    ko: {
+      tag: '혈압계 LCD',
+      question: '둘 중 실제 가정용 디지털 혈압계 사진은 어느 쪽일까요?',
+      explain: 'B는 버튼 글자가 "ST4RT/STOP"으로 깨져 있고 LCD 베젤 테두리가 미세하게 휘어 있습니다. 실제 사진은 A입니다!',
+    },
+    en: {
+      tag: 'BP Monitor',
+      question: 'Which digital blood pressure monitor photo is REAL?',
+      explain: 'In B, button print reads "ST4RT/STOP" and the LCD bezel frame bends slightly. A is real!',
+    },
+  },
+  {
+    aImg: '/missions/v75-a.jpg',
+    bImg: '/missions/v75-b.jpg',
+    human: 'B' as const,
+    ko: {
+      tag: '태블릿 직거래',
+      question: '둘 중 실제 중고 태블릿 PC·펜슬 사진은 어느 쪽일까요?',
+      explain: 'A는 알루미늄 모서리와 펜슬 축이 미세하게 휘고 전면 카메라·홈 버튼 정렬이 어긋나 있습니다. 실제 사진은 B입니다!',
+    },
+    en: {
+      tag: 'Used Tablet',
+      question: 'Which secondhand tablet & stylus photo is REAL?',
+      explain: 'In A, the aluminum edge & stylus shaft bow slightly and camera/home alignment is off-center. B is real!',
+    },
+  },
+  {
+    aImg: '/missions/v76-a.jpg',
+    bImg: '/missions/v76-b.jpg',
+    human: 'A' as const,
+    ko: {
+      tag: '주차권 티켓',
+      question: '둘 중 실제 차량 대시보드 주차권 티켓 사진은 어느 쪽일까요?',
+      explain: 'B는 "ENTPY"·"G4TE 2" 오탈자가 있고 바코드 줄무늬와 숫자가 번져 휘어 있습니다. 실제 사진은 A입니다!',
+    },
+    en: {
+      tag: 'Parking Ticket',
+      question: 'Which paper parking ticket photo is REAL?',
+      explain: 'In B, text reads "ENTPY" / "G4TE 2" and barcode stripes/digits warp and smudge. A is real!',
+    },
+  },
+  {
+    aImg: '/missions/v77-a.jpg',
+    bImg: '/missions/v77-b.jpg',
+    human: 'B' as const,
+    ko: {
+      tag: '보온병 직거래',
+      question: '둘 중 실제 중고 스테인리스 보온병 사진은 어느 쪽일까요?',
+      explain: 'A는 병 입구 나사산이 비대칭으로 휘어 있고 하단 "500ml" 각인이 번져 있습니다. 실제 사진은 B입니다!',
+    },
+    en: {
+      tag: 'Thermos Flask',
+      question: 'Which secondhand insulated thermos photo is REAL?',
+      explain: 'In A, neck screw-cap threads warp unevenly and the "500ml" base engraving smudges. B is real!',
+    },
+  },
 ] as const;
 
 function TeaserQuizCard({
