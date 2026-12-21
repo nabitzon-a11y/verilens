@@ -1293,6 +1293,66 @@ const PHOTO_TEASERS = [
       explain: 'In A, neck screw-cap threads warp unevenly and the "500ml" base engraving smudges. B is real!',
     },
   },
+  {
+    aImg: '/missions/v78-a.jpg',
+    bImg: '/missions/v78-b.jpg',
+    human: 'A' as const,
+    ko: {
+      tag: '세차장 안내판',
+      question: '둘 중 실제 셀프 세차장 요금 안내판 사진은 어느 쪽일까요?',
+      explain: 'B는 "4 M1N"·"QUARTFRS OR TOKFNS" 오탈자가 있고 하단 금속 테두리가 휘어 있습니다. 실제 사진은 A입니다!',
+    },
+    en: {
+      tag: 'Car Wash Sign',
+      question: 'Which self-service car wash sign photo is REAL?',
+      explain: 'In B, print reads "4 M1N" / "QUARTFRS OR TOKFNS" and the bottom metal frame bows. A is real!',
+    },
+  },
+  {
+    aImg: '/missions/v79-a.jpg',
+    bImg: '/missions/v79-b.jpg',
+    human: 'B' as const,
+    ko: {
+      tag: '워치 직거래',
+      question: '둘 중 실제 중고 원형 스마트워치 사진은 어느 쪽일까요?',
+      explain: 'A는 실리콘 스트랩 구멍 간격이 불규칙하고 시계 러그와 측면 용두가 비대칭입니다. 실제 사진은 B입니다!',
+    },
+    en: {
+      tag: 'Smartwatch',
+      question: 'Which secondhand smartwatch photo is REAL?',
+      explain: 'In A, strap buckle holes are unevenly spaced/pinched and lugs/crown look asymmetrical. B is real!',
+    },
+  },
+  {
+    aImg: '/missions/v80-a.jpg',
+    bImg: '/missions/v80-b.jpg',
+    human: 'A' as const,
+    ko: {
+      tag: '와이파이 안내',
+      question: '둘 중 실제 카페 카운터 와이파이 안내판 사진은 어느 쪽일까요?',
+      explain: 'B는 "NETW0RK: 0AK_CAFF"·"P4SS" 오탈자가 있고 나무 받침대와 아크릴 상단이 휘어 있습니다. 실제 사진은 A입니다!',
+    },
+    en: {
+      tag: 'Cafe Wi-Fi',
+      question: 'Which cafe Wi-Fi password sign photo is REAL?',
+      explain: 'In B, text reads "NETW0RK: 0AK_CAFF" / "P4SS" and the wood base/acrylic top edge warp. A is real!',
+    },
+  },
+  {
+    aImg: '/missions/v81-a.jpg',
+    bImg: '/missions/v81-b.jpg',
+    human: 'B' as const,
+    ko: {
+      tag: '마우스 직거래',
+      question: '둘 중 실제 중고 무선 게이밍 마우스 사진은 어느 쪽일까요?',
+      explain: 'A는 스크롤 휠 홈과 왼쪽 엄지 버튼이 녹은 듯 일그러지고 매트 테두리가 휘어 있습니다. 실제 사진은 B입니다!',
+    },
+    en: {
+      tag: 'Gaming Mouse',
+      question: 'Which secondhand wireless gaming mouse photo is REAL?',
+      explain: 'In A, scroll wheel grooves & thumb buttons look melted and the stitched mat border waves. B is real!',
+    },
+  },
 ] as const;
 
 function TeaserQuizCard({

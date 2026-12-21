@@ -1375,6 +1375,42 @@ const IMAGE_SPECS: {
     difficulty: 2,
     tell: 'A는 병 입구 금속 나사산(스크류)이 녹은 듯 비대칭으로 휘어 있고, 하단 "500ml" 각인 글자가 뭉개져 번져 있습니다.',
   },
+  {
+    id: 'seed-v78',
+    category: 'typography',
+    label: '셀프 세차장 요금·이용 안내판',
+    human: 'A',
+    votes: ['A', 'A', 'B', 'A'],
+    difficulty: 2,
+    tell: 'B는 안내문 글자가 "$2.00 / 4 M1N"·"QUARTFRS OR TOKFNS"처럼 깨져 있고, 아래쪽 가로 금속 프레임 테두리가 미세하게 휘어 있습니다.',
+  },
+  {
+    id: 'seed-v79',
+    category: 'object',
+    label: '중고 원형 스마트워치 직거래',
+    human: 'B',
+    votes: ['B', 'A', 'B', 'B'],
+    difficulty: 2,
+    tell: 'A는 실리콘 스트랩 버클 구멍 간격이 불규칙하고 일부 구멍이 녹은 듯 찌그러져 있으며, 시계 러그와 측면 용두(크라운) 위치가 미세하게 비대칭입니다.',
+  },
+  {
+    id: 'seed-v80',
+    category: 'typography',
+    label: '카페 카운터 와이파이 안내판',
+    human: 'A',
+    votes: ['A', 'A', 'B', 'A'],
+    difficulty: 2,
+    tell: 'B는 안내판 문구가 "NETW0RK: 0AK_CAFF"·"P4SS: c0ffee2026"처럼 깨져 있고, 나무 받침대와 아크릴 판 상단 모서리가 미세하게 휘어 있습니다.',
+  },
+  {
+    id: 'seed-v81',
+    category: 'object',
+    label: '중고 무선 게이밍 마우스 직거래',
+    human: 'B',
+    votes: ['B', 'B', 'A', 'B'],
+    difficulty: 2,
+    tell: 'A는 스크롤 휠 중앙 홈과 왼쪽 엄지 버튼 모양이 녹은 듯 일그러져 있고, 오른쪽 아래 데스크 매트 오버로크 테두리가 물결처럼 휘어 있습니다.',
+  },
 ];
 
 const EXTRA_IMAGE_MISSIONS: Mission[] = IMAGE_SPECS.map((s) => {
