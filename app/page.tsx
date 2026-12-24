@@ -1353,6 +1353,186 @@ const PHOTO_TEASERS = [
       explain: 'In A, scroll wheel grooves & thumb buttons look melted and the stitched mat border waves. B is real!',
     },
   },
+  {
+    aImg: '/missions/v82-a.jpg',
+    bImg: '/missions/v82-b.jpg',
+    human: 'A' as const,
+    ko: {
+      tag: '분리수거 표지판',
+      question: '둘 중 실제 분리수거 안내 표지판 사진은 어느 쪽일까요?',
+      explain: 'B는 "PLAST1C", "CARDBQARD", "F0OD WASTF"처럼 철자가 깨지고 오른쪽 금속 테두리가 휘어 있습니다. 실제 사진은 A입니다!',
+    },
+    en: {
+      tag: 'Recycling Sign',
+      question: 'Which recycling sign photo is REAL?',
+      explain: 'In B, text mutates into "PLAST1C", "CARDBQARD", "F0OD WASTF" and the right metal edge bends. A is real!',
+    },
+  },
+  {
+    aImg: '/missions/v83-a.jpg',
+    bImg: '/missions/v83-b.jpg',
+    human: 'B' as const,
+    ko: {
+      tag: '기타 직거래',
+      question: '둘 중 실제 중고 어쿠스틱 기타 사진은 어느 쪽일까요?',
+      explain: 'A는 2·3번 현이 새들 위에서 붙어 뭉개지려 하고 브리지 핀과 사운드홀 곡선이 어긋나 있습니다. 실제 사진은 B입니다!',
+    },
+    en: {
+      tag: 'Acoustic Guitar',
+      question: 'Which secondhand acoustic guitar photo is REAL?',
+      explain: 'In A, the 2nd & 3rd strings drift together near the saddle and bridge pins/rosette warp. B is real!',
+    },
+  },
+  {
+    aImg: '/missions/v84-a.jpg',
+    bImg: '/missions/v84-b.jpg',
+    human: 'A' as const,
+    ko: {
+      tag: '영양성분표',
+      question: '둘 중 실제 시리얼 영양성분표 라벨 사진은 어느 쪽일까요?',
+      explain: 'B는 "SERV1NG", "SOD1UM"처럼 글자가 숫자로 바뀌고 구분선이 살짝 휘어 있습니다. 실제 사진은 A입니다!',
+    },
+    en: {
+      tag: 'Nutrition Label',
+      question: 'Which cereal box nutrition label photo is REAL?',
+      explain: 'In B, text mutates into "SERV1NG" & "SOD1UM" and the black divider line bends. A is real!',
+    },
+  },
+  {
+    aImg: '/missions/v85-a.jpg',
+    bImg: '/missions/v85-b.jpg',
+    human: 'B' as const,
+    ko: {
+      tag: '벨트 직거래',
+      question: '둘 중 실제 중고 가죽 벨트 사진은 어느 쪽일까요?',
+      explain: 'A는 벨트 구멍 간격이 고르지 않고 버클 모서리·핀·스티치가 미세하게 어긋나 있습니다. 실제 사진은 B입니다!',
+    },
+    en: {
+      tag: 'Leather Belt',
+      question: 'Which secondhand leather belt photo is REAL?',
+      explain: 'In A, belt holes are uneven/oval and the buckle corner, prong, and stitching warp slightly. B is real!',
+    },
+  },
+  {
+    aImg: '/missions/v86-a.jpg',
+    bImg: '/missions/v86-b.jpg',
+    human: 'A' as const,
+    ko: {
+      tag: '무인택배함',
+      question: '둘 중 실제 아파트 무인택배함 안내문 사진은 어느 쪽일까요?',
+      explain: 'B는 "PARCE1 LOCKER", "ENTFR P1N"처럼 글자가 깨지고 스티커 하단 직선이 위로 휘어 있습니다. 실제 사진은 A입니다!',
+    },
+    en: {
+      tag: 'Parcel Locker',
+      question: 'Which apartment parcel locker sign photo is REAL?',
+      explain: 'In B, text mutates into "PARCE1 LOCKER" & "ENTFR P1N" and the bottom sticker edge waves. A is real!',
+    },
+  },
+  {
+    aImg: '/missions/v87-a.jpg',
+    bImg: '/missions/v87-b.jpg',
+    human: 'B' as const,
+    ko: {
+      tag: '키보드 직거래',
+      question: '둘 중 실제 중고 기계식 키보드 사진은 어느 쪽일까요?',
+      explain: 'A는 BACKSPACE 등 키캡 각인이 뭉개지고 우측 키 간격과 펠트 매트 테두리가 휘어 있습니다. 실제 사진은 B입니다!',
+    },
+    en: {
+      tag: 'Mech Keyboard',
+      question: 'Which secondhand mechanical keyboard photo is REAL?',
+      explain: 'In A, keycap legends melt and right-side key spacing & the felt desk mat edge warp. B is real!',
+    },
+  },
+  {
+    aImg: '/missions/v88-a.jpg',
+    bImg: '/missions/v88-b.jpg',
+    human: 'A' as const,
+    ko: {
+      tag: '카페 메뉴판',
+      question: '둘 중 실제 카페 알레르기·가격 메뉴판 사진은 어느 쪽일까요?',
+      explain: 'B는 "ESPR3SSO", "M1LK / S0Y"처럼 글자가 숫자로 바뀌고 하단 흰 구분선이 휘어 있습니다. 실제 사진은 A입니다!',
+    },
+    en: {
+      tag: 'Cafe Menu',
+      question: 'Which cafe allergen menu board photo is REAL?',
+      explain: 'In B, text mutates into "ESPR3SSO" & "M1LK / S0Y" and the lower white divider waves. A is real!',
+    },
+  },
+  {
+    aImg: '/missions/v89-a.jpg',
+    bImg: '/missions/v89-b.jpg',
+    human: 'B' as const,
+    ko: {
+      tag: '자전거 휠·브레이크',
+      question: '둘 중 실제 중고 자전거 디스크 브레이크 사진은 어느 쪽일까요?',
+      explain: 'A는 스포크가 허브 근처에서 휘어 겹치고 로터 구멍과 림 곡선이 비대칭입니다. 실제 사진은 B입니다!',
+    },
+    en: {
+      tag: 'Bike Disc Brake',
+      question: 'Which secondhand bicycle disc brake photo is REAL?',
+      explain: 'In A, steel spokes curve/merge near the hub and the rotor holes & rim curve warp. B is real!',
+    },
+  },
+  {
+    aImg: '/missions/v90-a.jpg',
+    bImg: '/missions/v90-b.jpg',
+    human: 'A' as const,
+    ko: {
+      tag: '약국 안내판',
+      question: '둘 중 실제 약국 처방전 수령 안내판 사진은 어느 쪽일까요?',
+      explain: 'B는 "PRESCR1PTION", "WAIT F0R NAME"처럼 글자가 숫자로 바뀌고 청록색 구분선·하단이 휘어 있습니다. 실제 사진은 A입니다!',
+    },
+    en: {
+      tag: 'Pharmacy Sign',
+      question: 'Which pharmacy prescription pickup sign photo is REAL?',
+      explain: 'In B, text mutates into "PRESCR1PTION" & "WAIT F0R NAME" and the teal divider & base wave. A is real!',
+    },
+  },
+  {
+    aImg: '/missions/v91-a.jpg',
+    bImg: '/missions/v91-b.jpg',
+    human: 'B' as const,
+    ko: {
+      tag: '포터필터 직거래',
+      question: '둘 중 실제 중고 에스프레소 포터필터·탬퍼 사진은 어느 쪽일까요?',
+      explain: 'A는 바스켓 테두리·잠금 귀가 비대칭이고 탬퍼 하단·리넨 수건 앞선이 휘어 있습니다. 실제 사진은 B입니다!',
+    },
+    en: {
+      tag: 'Espresso Gear',
+      question: 'Which secondhand espresso portafilter & tamper photo is REAL?',
+      explain: 'In A, the basket rim & locking ears are asymmetrical and the tamper edge & towel wave. B is real!',
+    },
+  },
+  {
+    aImg: '/missions/v92-a.jpg',
+    bImg: '/missions/v92-b.jpg',
+    human: 'A' as const,
+    ko: {
+      tag: '호텔 키카드함',
+      question: '둘 중 실제 호텔 체크아웃 키카드 반납함 사진은 어느 쪽일까요?',
+      explain: 'B는 "EXPR3SS", "KEYC4RD" 오탈자와 함께 투입구·명판 하단 직선이 휘어 있습니다. 실제 사진은 A입니다!',
+    },
+    en: {
+      tag: 'Hotel Keycard Box',
+      question: 'Which hotel express check-out keycard box photo is REAL?',
+      explain: 'In B, text mutates into "EXPR3SS" & "KEYC4RD" and the slot & nameplate bottom wave. A is real!',
+    },
+  },
+  {
+    aImg: '/missions/v93-a.jpg',
+    bImg: '/missions/v93-b.jpg',
+    human: 'B' as const,
+    ko: {
+      tag: '카메라 렌즈 직거래',
+      question: '둘 중 실제 중고 50mm 단렌즈 직거래 사진은 어느 쪽일까요?',
+      explain: 'A는 경통 표기가 "S0mm 1:1.8"처럼 뭉개지고 초점링 홈·렌즈 캡 테두리가 비대칭입니다. 실제 사진은 B입니다!',
+    },
+    en: {
+      tag: 'Camera Lens',
+      question: 'Which secondhand 50mm camera lens photo is REAL?',
+      explain: 'In A, barrel text melts into "S0mm 1:1.8" and focus ring grooves & the lens cap rim warp. B is real!',
+    },
+  },
 ] as const;
 
 function TeaserQuizCard({
